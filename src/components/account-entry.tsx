@@ -7,16 +7,30 @@ import {
   ShoppingBag,
   Store,
   ShieldCheck,
+  Shield,
+  KeyRound,
 } from "lucide-react";
 
-type AccountEntryProps = {
-  mode: "login" | "signup";
-  accountType?: "buyer" | "seller";
+import { loginSections, type LoginSection } from "@/modules/identity/entry";
+
+type AccountEntryProps =
+  | { mode: "login"; accountType?: LoginSection }
+  | { mode: "signup"; accountType?: "buyer" | "seller" };
+const sectionIcons = {
+  buyer: ShoppingBag,
+  seller: Store,
+  admin: Shield,
+  "super-admin": KeyRound,
 };
 
 /** Account navigation never grants a role; server endpoints authenticate each realm separately. */
 export function AccountEntry({ mode, accountType }: AccountEntryProps) {
   const signingUp = mode === "signup";
+  const selected = loginSections.find((s) => s.id === accountType);
+  const staffSection = selected?.realm === "staff";
+  const sections = signingUp
+    ? loginSections.filter((s) => s.publicSignup)
+    : loginSections;
   const otherMode = signingUp ? "login" : "signup";
   const modePath = (nextMode: string) =>
     accountType ? `/${accountType}/${nextMode}` : `/${nextMode}`;
@@ -26,16 +40,24 @@ export function AccountEntry({ mode, accountType }: AccountEntryProps) {
       aria-labelledby="account-heading"
     >
       <div className="account-intro">
-        <div className="eyebrow">YOUR NEXT CREATIVE CHAPTER</div>
+        <div className="eyebrow">
+          {staffSection
+            ? "RESTRICTED STAFF ACCESS"
+            : "YOUR NEXT CREATIVE CHAPTER"}
+        </div>
         <h1 id="account-heading">
-          {signingUp ? "Make room for possibility." : "Good to see you here."}
+          {staffSection
+            ? `${selected.label} log in.`
+            : signingUp
+              ? "Make room for possibility."
+              : "Good to see you here."}
         </h1>
         <p>
-          {signingUp
-            ? "How would you like to join VALUES?"
-            : "Choose your account type to log in."}{" "}
-          A place for the people who create, and the people who make it their
-          own.
+          {staffSection
+            ? "For invited staff only. Your assigned role and verified second factor determine your access—not the section you choose."
+            : signingUp
+              ? "How would you like to join VALUES? A place for the people who create, and the people who make it their own."
+              : "Four login sections. Choose Buyer, Seller, Admin or Super Admin to continue with your existing account."}
         </p>
       </div>
       <div className="account-panel glass-panel">
@@ -46,87 +68,88 @@ export function AccountEntry({ mode, accountType }: AccountEntryProps) {
           >
             Log in
           </Link>
-          <Link
-            href={modePath("signup")}
-            aria-current={signingUp ? "page" : undefined}
-          >
-            Sign up
-          </Link>
+          {!staffSection && (
+            <Link
+              href={modePath("signup")}
+              aria-current={signingUp ? "page" : undefined}
+            >
+              Sign up
+            </Link>
+          )}
+          {staffSection && <Link href="/login">All login sections</Link>}
         </nav>
         <h2>
-          {signingUp
-            ? "Sign up as a buyer or seller"
-            : "Log in as a buyer or seller"}
+          {staffSection
+            ? `${selected.label} log in`
+            : signingUp
+              ? "Sign up as a buyer or seller"
+              : "Choose your login section"}
         </h2>
         <p className="account-choice-hint">
-          Choose the account that fits what you’re here to do.
+          {signingUp
+            ? "Public registration is for buyers and sellers only."
+            : "Buyer and seller accounts are independent. Admin and Super Admin are assigned staff roles, not public registration options."}
         </p>
         <nav
           className="account-type-grid"
           aria-label="Choose your account type"
         >
-          {(
-            [
-              {
-                type: "buyer",
-                title: "I’m a buyer",
-                description:
-                  "Discover digital resources and find your next creative starting point.",
-                Icon: ShoppingBag,
-              },
-              {
-                type: "seller",
-                title: "I’m a seller",
-                description:
-                  "Bring your digital products and original designs to a creative marketplace.",
-                Icon: Store,
-              },
-            ] as const
-          ).map(({ type, title, description, Icon }) => (
-            <Link
-              key={type}
-              href={`/${type}/${mode}`}
-              className="account-type-card"
-              aria-current={accountType === type ? "page" : undefined}
-            >
-              <span className="account-type-icon">
-                <Icon size={24} strokeWidth={1.5} />
-              </span>
-              <span className="account-type-copy">
-                <strong>{title}</strong>
-                <span>{description}</span>
-              </span>
-              {accountType === type ? (
-                <Check size={20} aria-label="Selected" />
-              ) : (
-                <ArrowRight size={19} aria-hidden="true" />
-              )}
-            </Link>
-          ))}
+          {sections.map(({ id: type, title, description, publicSignup }) => {
+            const Icon = sectionIcons[type];
+            return (
+              <Link
+                key={type}
+                href={`/${type}/${mode}`}
+                className="account-type-card"
+                aria-current={accountType === type ? "page" : undefined}
+              >
+                <span className="account-type-icon">
+                  <Icon size={24} strokeWidth={1.5} />
+                </span>
+                <span className="account-type-copy">
+                  <strong>{title}</strong>
+                  <span>{description}</span>
+                  {!publicSignup && (
+                    <span className="account-staff-badge">Invitation only</span>
+                  )}
+                </span>
+                {accountType === type ? (
+                  <Check size={20} aria-label="Selected" />
+                ) : (
+                  <ArrowRight size={19} aria-hidden="true" />
+                )}
+              </Link>
+            );
+          })}
         </nav>
-        {accountType ? (
+        {selected ? (
           <AuthForm
-            realm={accountType}
+            key={accountType}
+            realm={selected.realm}
+            staffLabel={selected.realm === "staff" ? selected.label : undefined}
             mode={mode}
             enabled={identityEnabled()}
           />
         ) : (
           <p className="account-preview-note">
-            Choose a buyer or seller account. Each has separate credentials and
-            sessions.
+            {signingUp
+              ? "Choose Buyer or Seller to create a separate account."
+              : "Choose one of the four sections above to open its login form. Staff access is invitation-only; no default credentials are provided."}
           </p>
         )}
-        <p className="account-switch-note">
-          {signingUp ? "Already have an account?" : "New to VALUES?"}{" "}
-          <Link href={modePath(otherMode)}>
-            {signingUp ? "Log in" : "Sign up"}
-          </Link>
-        </p>
+        {!staffSection && (
+          <p className="account-switch-note">
+            {signingUp ? "Already have an account?" : "New to VALUES?"}{" "}
+            <Link href={modePath(otherMode)}>
+              {signingUp ? "Log in" : "Sign up"}
+            </Link>
+          </p>
+        )}
       </div>
       <p className="account-boundary-note">
         <ShieldCheck size={16} aria-hidden="true" />
-        Buyer and seller accounts are separate. Choosing one here does not grant
-        access to the other.
+        Buyer and seller accounts are separate. Staff roles are assigned
+        securely. Choosing a login section never grants or upgrades permissions.
       </p>
     </section>
   );

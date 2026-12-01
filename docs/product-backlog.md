@@ -60,6 +60,10 @@ Etsy integrations are outside this specification. No future capability is silent
 
 ## Account entry refinement
 
-Buyer/seller choice UI is implemented on login and sign-up with separate routes and
-mode-preserving selection. V-010/V-011/V-012 remain incomplete: this is navigation, not
-credentials, registration, sessions, identity verification or realm authorization.
+Owner-requested four login sections are implemented at `/login` with Buyer, Seller, Admin
+and Super Admin form routes. Public signup stays buyer/seller-only. Both staff sections
+reuse the protected staff realm and existing MFA/current-role services: section selection
+never assigns authority. The prior buyer/seller-only choice UI is superseded for login.
+The identity and staff-management increments implement local verified credentials/sessions/
+MFA/authority, but production email/recovery/security acceptance and seller business policies
+remain open. This UI refinement does not complete the remaining V-010/V-011/V-012 gates.

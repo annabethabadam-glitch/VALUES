@@ -2,8 +2,11 @@
 
 **Discover. Create. Exchange.** A digital-first multi-vendor marketplace in development.
 
-## Current increment: controlled staff management, not a commercial launch
+## Current increment: four login sections, not a commercial launch
 
+- Four distinct login sections at `/login`: Buyer (`/buyer/login`), Seller (`/seller/login`),
+  Admin (`/admin/login`) and Super Admin (`/super-admin/login`). Staff sections use the same
+  protected staff realm and never assign roles; signup remains buyer/seller only.
 - Responsive violet/teal glass marketplace; light/dark follows the device automatically.
 - Dedicated category landing pages, hero/header search and server search/filter/sort/pagination.
 - Real browser-local product files, design previews and saved metadata drafts at `/seller/products/new`.

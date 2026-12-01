@@ -7,10 +7,12 @@ export function AuthForm({
   realm,
   mode,
   enabled,
+  staffLabel,
 }: {
   realm: Realm;
   mode: "login" | "signup" | "reset";
   enabled: boolean;
+  staffLabel?: "Admin" | "Super Admin";
 }) {
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
@@ -121,7 +123,7 @@ export function AuthForm({
                 ? "Recover your account"
                 : mode === "reset"
                   ? "Set a new password"
-                  : `${realm[0].toUpperCase() + realm.slice(1)} ${mode === "signup" ? "sign up" : "log in"}`}
+                  : `${realm === "staff" && staffLabel ? staffLabel : realm[0].toUpperCase() + realm.slice(1)} ${mode === "signup" ? "sign up" : "log in"}`}
           </legend>
           {!mfa && mode !== "reset" && (
             <>

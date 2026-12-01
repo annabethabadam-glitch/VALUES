@@ -7,7 +7,7 @@ const config: NextConfig = {
   async headers() {
     return [
       {
-        source: "/:realm(buyer|seller|staff)/:path*",
+        source: "/:realm(buyer|seller|staff|admin|super-admin)/:path*",
         headers: [
           { key: "Cache-Control", value: "no-store, private" },
           { key: "Referrer-Policy", value: "no-referrer" },

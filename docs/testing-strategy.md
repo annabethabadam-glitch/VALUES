@@ -1,8 +1,13 @@
 # Testing strategy
 
-Status: **49 unit, 40 real PostgreSQL integration and 38 desktop/mobile E2E cases passed
-(127 total)** in the latest controlled-staff increment. Formatting/lint/typecheck/schema/
-cold optimized build/docs and audit checks passed. No integration/browser skips in this run.
+Status: latest four-login UI increment passed **53 unit + 40 real PostgreSQL integration
+(93 Vitest cases)**, and **10/10 targeted desktop/mobile account-entry/authentication E2E
+cases** on a cold optimized build, with no skips. New browser checks cover all four dedicated
+forms, selected state, private headers/noindex, absence of public staff signup, light/dark
+axe/viewport samples and actual Admin login via Super Admin screen remaining Admin with
+team access denied. The complete 40-case browser suite was not rerun for this UI increment.
+The previous staff increment passed all 38 then-existing E2E cases (127 automated cases total).
+Formatting/lint/typecheck/build/docs checks passed. See [progress](progress-tracker.md).
 
 Staff tests exercise real Better Auth sessions and PostgreSQL, not authorization mocks:
 Super Admin/verified/MFA/recent-MFA boundaries, injected Admin grants, concurrent owner removal,

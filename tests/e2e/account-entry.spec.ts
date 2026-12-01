@@ -64,6 +64,8 @@ test("both entry modes and realm pages are accessible, responsive and non-indexa
       "/signup",
       "/buyer/login",
       "/seller/signup",
+      "/admin/login",
+      "/super-admin/login",
     ]) {
       await page.goto(path, { waitUntil: "networkidle" });
       const choices = page.getByRole("navigation", {
@@ -90,4 +92,53 @@ test("both entry modes and realm pages are accessible, responsive and non-indexa
       expect(results.violations, `${path} ${colorScheme}`).toEqual([]);
     }
   }
+});
+
+test("four login sections have dedicated forms without public staff signup", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/login", { waitUntil: "networkidle" });
+  const choices = page.getByRole("navigation", {
+    name: "Choose your account type",
+  });
+  await expect(choices.getByRole("link")).toHaveCount(4);
+  for (const [slug, label] of [
+    ["buyer", "Buyer"],
+    ["seller", "Seller"],
+    ["admin", "Admin"],
+    ["super-admin", "Super Admin"],
+  ]) {
+    const link = choices.locator(`a[href="/${slug}/login"]`);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`/${slug}/login$`));
+    await expect(choices.locator('[aria-current="page"]')).toHaveCount(1);
+    await expect(choices.locator(`[href="/${slug}/login"]`)).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await expect(
+      page.getByRole("group", { name: `${label} log in`, exact: true }),
+    ).toBeVisible();
+    await page
+      .getByLabel("Email address", { exact: true })
+      .fill("not-submitted@example.test");
+    if (slug === "admin" || slug === "super-admin") {
+      await expect(
+        page
+          .locator(".account-panel")
+          .getByRole("link", { name: "Sign up", exact: true }),
+      ).toHaveCount(0);
+      await expect(
+        page.getByText("For invited staff only.", { exact: false }),
+      ).toBeVisible();
+      const r = await request.get(`/${slug}/login`);
+      expect(r.headers()["cache-control"]).toContain("no-store");
+      expect(r.headers()["referrer-policy"]).toBe("no-referrer");
+      expect((await request.get(`/${slug}/signup`)).status()).toBe(404);
+    }
+  }
+  await page.goto("/signup", { waitUntil: "networkidle" });
+  await expect(choices.getByRole("link")).toHaveCount(2);
+  await expect(choices.locator('[href*="admin"]')).toHaveCount(0);
 });

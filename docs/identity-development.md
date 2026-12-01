@@ -60,7 +60,11 @@ creation is **not external email delivery** or a durable production email outbox
 mail write fails, the UI reports unavailable; partial unverified signup may need resend.
 
 Buyer: `/buyer/signup`, `/buyer/login`, `/buyer`; seller equivalents under `/seller`.
-`/login` and `/signup` remain account-type entry pages. `/staff/login`, `/staff/security`
+`/login` offers four sections: Buyer, Seller, Admin and Super Admin. The dedicated staff
+entry aliases `/admin/login` and `/super-admin/login` use the existing staff API/session
+realm, not new credentials or a role selected by the visitor. Current server-assigned roles
+and MFA still govern access; an Admin choosing the Super Admin page never gains authority.
+`/signup` remains buyer/seller-only. Legacy `/staff/login`, `/staff/security`
 and `/staff` serve provisioned staff only. Third-party iframe cookie policies may require
 opening the preview in a separate tab. Do not weaken cookie security to bypass browser policy.
 

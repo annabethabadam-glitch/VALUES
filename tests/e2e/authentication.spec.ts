@@ -121,7 +121,7 @@ test("staff enrollment and subsequent login require MFA before the account page"
         password: await hashPassword(password),
       },
     });
-    await page.goto("/staff/login", { waitUntil: "networkidle" });
+    await page.goto("/admin/login", { waitUntil: "networkidle" });
     await page
       .getByRole("textbox", { name: "Email address", exact: true })
       .fill(email);
@@ -152,6 +152,8 @@ test("staff enrollment and subsequent login require MFA before the account page"
     );
     await page.getByRole("button", { name: "Log out", exact: true }).click();
     await expect(page).toHaveURL(/\/staff\/login$/);
+    // The other section is navigation, not a Super Admin role grant.
+    await page.goto("/super-admin/login", { waitUntil: "networkidle" });
     await page
       .getByRole("textbox", { name: "Email address", exact: true })
       .fill(email);
@@ -170,6 +172,10 @@ test("staff enrollment and subsequent login require MFA before the account page"
       .getByRole("button", { name: "Verify code", exact: true })
       .click();
     await expect(page).toHaveURL(/\/staff$/);
+    await expect(
+      page.getByRole("heading", { name: "Admin access", exact: true }),
+    ).toBeVisible();
+    expect((await page.request.get("/api/staff/team")).status()).toBe(403);
   } finally {
     await db.staffIdentity.delete({ where: { id: staff.id } });
     await db.$disconnect();

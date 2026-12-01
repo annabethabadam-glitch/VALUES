@@ -11,6 +11,8 @@ export default function robots(): MetadataRoute.Robots {
         "/buyer/",
         "/seller/",
         "/staff/",
+        "/admin/",
+        "/super-admin/",
         "/saved",
         "/marketplace?",
         "/checkout",

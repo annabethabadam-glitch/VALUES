@@ -2343,3 +2343,18 @@ a:hover {
     font-size: 31px;
   }
 }
+
+.account-staff-badge {
+  justify-self: start;
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  padding: 3px 8px;
+  color: var(--accent);
+  background: var(--glass-subtle);
+  font-size: 10px;
+  letter-spacing: 0.3px;
+}
+.account-mode-nav {
+  flex-wrap: wrap;
+  row-gap: 0;
+}

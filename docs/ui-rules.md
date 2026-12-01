@@ -137,3 +137,14 @@ prompts a new login. Invitations expose no tokens in the management UI; recipien
 is a separate private noindex page. Local-only email and incomplete seller/commerce functions
 are stated plainly. Desktop/mobile light/dark axe samples do not replace manual accessibility
 review. See [workflow](staff-management.md).
+
+## Four login entry sections
+
+The login chooser has four visible sections: Buyer, Seller, Admin and Super Admin. Each has
+a dedicated route and selected state; Admin and Super Admin are clearly invitation-only.
+Two-column glass cards become a single column on mobile and follow the device theme.
+Public signup remains two choices only. Staff sections display distinct login form labels
+but reuse staff MFA/recovery and assigned authority; no staff role field is posted. The
+legacy common staff form remains available. New private login pages use noindex/no-store/
+no-referrer. Form state remounts when the chosen section changes. Switching sections never
+grants permissions; a wrong-role selection does not override the actual authenticated role.

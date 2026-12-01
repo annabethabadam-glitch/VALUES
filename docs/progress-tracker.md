@@ -5,7 +5,32 @@ Baseline `21ead39a1c3d453f5180188857b610b591bee64a`.
 The owner authorized incremental frontend/backend implementation after the planning review.
 That does not select any unresolved commercial/provider policy.
 
-## Latest increment: controlled staff management (V-020/V-021)
+## Latest increment: four explicit login sections
+
+Owner requested four login sections. `/login` now presents Buyer, Seller, Admin and
+Super Admin, each with a dedicated form route: `/buyer/login`, `/seller/login`,
+`/admin/login` and `/super-admin/login`. Selected state, distinct staff labels, invitation-only
+copy and responsive device-following glass styling are implemented. `/signup` still has only
+two choices; neither staff section exposes registration. Legacy `/staff/login` still works.
+
+This is four entry sections, **not four identity realms**. Admin and Super Admin continue to
+use the same protected staff realm, MFA and current server-assigned role/grant authorization.
+No requested role is sent on login, no new credentials/roles are created by navigation, and
+an Admin logging in through the Super Admin section remains Admin (browser-tested with team
+access denied). Form state is remounted on section changes. New pages are private no-store,
+no-referrer, noindex; production robots excludes both aliases. Production auth remains off
+pending real email/security/recovery evidence. No account provisioning or deployment occurred.
+
+Validation on 2026-12-01: **53 unit + 40 real PostgreSQL integration = 93 Vitest cases passed**,
+no skips. **10/10 targeted Playwright desktop/mobile cases passed** on a cold optimized build:
+four choices and forms, restricted signup, staff aliases/headers, buyer verification/login,
+actual Admin enrollment via Admin screen and MFA login via Super Admin screen without role
+escalation, plus light/dark axe and viewport samples on both new pages. Formatting, lint,
+strict typecheck, docs checks and optimized build passed. Public desktop light/mobile dark
+screenshots were visually reviewed. The entire 40-case browser suite was not rerun for this
+UI increment; prior 38/38 full-browser evidence remains below, not claimed as a current rerun.
+
+## Previous increment: controlled staff management (V-020/V-021)
 
 - Super Admin-only `/staff/team`: bounded directory, operational grants and role/activation
   editor, recent-MFA verification, private invitations/cancellation and latest management audit.
@@ -27,7 +52,7 @@ That does not select any unresolved commercial/provider policy.
   is not a durable outbox. Managed production bootstrap/recovery, retention/least-privilege
   policies and independent security review remain gates. See [staff workflow](staff-management.md).
 
-Latest validation (2026-12-01): **49 unit + 40 real PostgreSQL integration = 89 Vitest cases**,
+Historical staff validation (2026-12-01): **49 unit + 40 real PostgreSQL integration = 89 Vitest cases**,
 no skips; **38/38 Playwright desktop/mobile cases passed** against a cold optimized build.
 **127 total automated cases passed.** New cases exercise role/MFA denial, recent-factor
 step-up, concurrent cross-owner removal, accept/cancel and double-accept races, stale edits,

@@ -3,7 +3,7 @@ import { pageMetadata } from "@/modules/seo/config";
 export const dynamic = "force-dynamic";
 export const metadata = pageMetadata(
   "log in",
-  "Choose a separate buyer or seller account on VALUES. Buyer and seller accounts use independent credentials and verified email addresses.",
+  "Choose from four VALUES login sections: Buyer, Seller, Admin or Super Admin. Staff access is invitation-only with mandatory MFA.",
   "/login",
   { private: true },
 );

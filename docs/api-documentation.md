@@ -7,6 +7,10 @@ contracts below are future contracts, not aliases. Controlled staff administrati
 implemented under `/api/staff`; see [staff routes and workflow](staff-management.md) for
 its exact request/response contracts. No payment/download/seller-moderation writes exist.
 See [identity routes and setup](identity-development.md).
+The four login UI sections do not create four API realms: `/admin/login` and
+`/super-admin/login` both use `/api/auth/staff/*`. No requested role is posted or assigned.
+Unknown API realms such as `admin`/`super-admin` remain rejected; public staff signup is not
+introduced. All permissions still come from the current staff database role/grants/MFA.
 Server Actions must call the same services/policies.
 
 Current product query: `q`, `category`, `sort` (curated/newest/price-asc/price-desc), `format`,
