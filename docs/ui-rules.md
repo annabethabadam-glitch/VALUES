@@ -10,10 +10,29 @@ The component contracts below remain the broader target.
 An editorial marketplace for practical creativity: composed type, generous whitespace,
 sharp real product previews and visible licensing/compatibility. Professional, refined,
 warm and international. Original uppercase VALUES wordmark with deliberate tracking;
-manual brand refinement before sign-off. No competitor assets/layout copies, gradients,
-glowing shapes, generic AI illustrations or repetitive vanity dashboard cards.
+manual brand refinement before sign-off. No competitor assets/layout copies, generic AI illustrations or vanity dashboard cards.
+The owner’s later glassmorphism direction supersedes the original flat/no-gradient direction:
+soft violet/teal ambient colour supports translucent bordered surfaces, not animated glows.
 
-## Colour tokens
+## Current glass edition (2026-12-01)
+
+`src/app/glass.css` extends the original layout with violet/teal/pastel category accents,
+soft translucent surfaces and blur. Original concept artwork remains warm ivory/sage.
+Light: page #F6F4FC, text #24243D, secondary #5B617B, action #6542C1/white.
+Dark: page #101526, text #EDF0FF, secondary #C1C7DF, action #B29AFA/#19132D.
+Native `prefers-color-scheme` updates without React state, localStorage or hydration flashes;
+matching viewport theme colours and browser form controls follow the device too.
+Glass borders, 9–19px corner radii and restrained shadows replace flat panel styling.
+Solid panel fallbacks support browsers without backdrop-filter. Reduced motion removes
+hover transforms; no background animation. The tokens below preserve the original brand
+baseline for future identity review; current rendered combinations take precedence.
+
+Creator workspace: three numbered steps (files/previews/details), local-storage privacy
+notice, meaningful validation/storage failures, reload/restore and confirmed delete.
+Never label a local save as cloud upload, scanned, approved or published. No file-input
+contents are rendered as HTML/SVG. Canvas previews accept raster formats only.
+
+## Original colour tokens
 
 | Token | Value | Use |
 | --- | --- | --- |

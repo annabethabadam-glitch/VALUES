@@ -23,6 +23,9 @@ export function Footer() {
         </div>
         <div>
           <h3>For creators</h3>
+          <Link href="/seller/products/new">
+            Prepare a digital product <ArrowUpRight size={12} />
+          </Link>
           <Link href="/sell">
             Sell on VALUES <ArrowUpRight size={12} />
           </Link>

@@ -1,7 +1,12 @@
+import { pageMetadata } from "@/modules/seo/config";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { guides } from "@/modules/content/guides";
-export const metadata = { title: "The creative journal" };
+export const metadata = pageMetadata(
+  "The creative journal",
+  "Original practical guides to choosing digital resources, understanding licenses and preparing thoughtful digital products.",
+  "/journal",
+);
 export default function Journal() {
   return (
     <div className="container marketplace-content">

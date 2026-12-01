@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/modules/seo/config";
 import { reportCatalogFailure } from "@/platform/monitoring/report";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Search } from "lucide-react";
@@ -7,7 +8,19 @@ import { ProductCard } from "@/components/product-card";
 import { CatalogStatus } from "@/components/catalog-status";
 import { Button } from "@/components/ui/button";
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Explore the marketplace" };
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const query = await searchParams;
+  return pageMetadata(
+    "Explore digital products & design resources",
+    "Search templates, fonts, graphics, UI kits, planners and mockups. Filter creative resources by category, format and price.",
+    "/marketplace",
+    { private: Object.keys(query).length > 0 },
+  );
+}
 export default async function Marketplace({
   searchParams,
 }: {

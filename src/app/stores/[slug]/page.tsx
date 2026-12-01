@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/modules/seo/config";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getStore } from "@/modules/catalog/service";
@@ -10,7 +11,12 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const store = await getStore((await params).slug);
-  return { title: store?.name ?? "Store not found" };
+  return pageMetadata(
+    store?.name ?? "Store not found",
+    store?.description ?? "Independent creators on VALUES.",
+    `/stores/${encodeURIComponent((await params).slug)}`,
+    { private: !store || store.products.some((p) => p.isPreview) },
+  );
 }
 export default async function Storefront({
   params,

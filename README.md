@@ -2,9 +2,12 @@
 
 **Discover. Create. Exchange.** A digital-first multi-vendor marketplace in development.
 
-## Current increment: a working full-stack catalog, not a commercial launch
+## Current increment: glass marketplace + local creator drafts, not a commercial launch
 
-- Responsive original marketplace, categories, server search/filter/sort/pagination.
+- Responsive violet/teal glass marketplace; light/dark follows the device automatically.
+- Dedicated category landing pages, hero/header search and server search/filter/sort/pagination.
+- Real browser-local product files, design previews and saved metadata drafts at `/seller/products/new`.
+- Canonicals, social cards, truthful JSON-LD/visible answers, production-gated sitemap/robots and an experimental `/llms.txt`.
 - PostgreSQL/Prisma catalog, safe public DTOs, publication and active-seller visibility rules.
 - Product details and public storefronts; original educational journal.
 - Browser-local inspiration collection, not an authenticated wishlist.
@@ -17,7 +20,24 @@ The account and selling pages explain this instead of collecting unhandled crede
 
 Preview listings are fictional concepts with original artwork and illustrative USD prices;
 not real inventory, sellers, files or sales. Production excludes concept rows. There is
-no fallback sample repository when PostgreSQL is unavailable. All pages remain noindex.
+no fallback sample repository when PostgreSQL is unavailable. Preview indexing is blocked;
+production requires explicit launch approval/configuration before public pages can be indexed.
+
+### Preparing a digital product
+
+Choose **Upload a design** or open `/seller/products/new`. Attach product files (PDF/ZIP/FIG/PSD/
+fonts and other supported formats), optional PNG/JPG/WebP previews, a title, category and description.
+Save, reopen or delete actual files and metadata using this browser’s IndexedDB. Limits: 25 MB
+per file, 50 MB combined, 12 attachments per draft. Files are **not sent to a server, scanned,
+published or sold**. Browser eviction, cleared site data, different origins/devices and shared
+browsers affect access. Keep your originals and avoid confidential material on shared devices.
+Authenticated private cloud upload/moderation remains a separate future increment.
+
+### Discoverability and themes
+
+Theme is pure `prefers-color-scheme`, with no preference cookie or first-paint theme script.
+SEO/AEO/GEO here means technical search/answer/generative-engine discoverability, not a
+ranking or AI-citation guarantee. See [discoverability operations](docs/discoverability.md).
 
 ## Run locally
 

@@ -1,5 +1,10 @@
+import { pageMetadata } from "@/modules/seo/config";
 import Link from "next/link";
-export const metadata = { title: "Built around creativity" };
+export const metadata = pageMetadata(
+  "Built around creativity",
+  "Learn what VALUES is building, how the development preview works, and how browser-local saved collections protect your account privacy.",
+  "/about",
+);
 export default function About() {
   return (
     <article className="prose-page">

@@ -1,12 +1,21 @@
 # Hybrid storage architecture
 
 Status: proposed; AWS S3 baseline pending D05. Devices/browser copies are never authoritative.
-First increment only serves public original SVG previews and stores public saved IDs as
-small browser preferences. No cloud master, upload, signed download, IndexedDB or service
-worker is implemented. Never mistake public concept art for private product delivery.
+Implemented: public original SVG previews, public saved-ID preferences and an explicit
+**local creator draft** workspace. `values-creator-drafts` IndexedDB / `drafts` store holds
+user-selected actual blobs and draft metadata, never cloud authorities or signed URLs.
+Limits are 25 MB/file, 50 MB/draft, 12 attachments; extension/declared-type/actual-blob-size
+checks are local convenience checks, not MIME inspection or malware scanning. Raster-only
+canvas previews; product SVG/archives remain inert blobs. Local drafts can be saved,
+restored after reload and deleted with confirmation. No automatic server upload or sync.
+Browser quotas/private mode/clearing/eviction can lose drafts; keep original files.
+All users of a shared browser origin/profile can potentially access these unencrypted drafts.
+No cloud master, multipart upload, signed delivery or service worker is implemented.
+Never mistake local drafts or public concept art for secure private product delivery.
 
 | Data | Location/access | Retention/cache |
 | --- | --- | --- |
+| Local preparation drafts (implemented) | User browser IndexedDB, same-origin/profile only | Explicit save/delete; browser quota/eviction; no cloud backup or authorization |
 | Seller originals | Seller device | Seller controls; not required after successful upload |
 | Incomplete multipart | Private quarantine | Expiry, lifecycle abort and quota accounting |
 | Unscanned uploads | Private quarantine | Never public/publishable; bounded retries/manual review |
@@ -16,7 +25,7 @@ worker is implemented. Never mistake public concept art for private product deli
 | Buyer downloads | Buyer device | Local deletion does not change purchase record |
 | Offline metadata | IndexedDB | Public-only metadata, bounded TTL/LRU, no signed URLs/PII |
 | Cached resources | Cache Storage/service worker | Explicit public static/font/preview/page allowlist |
-| Preferences | localStorage | Small theme/locale/layout only; no auth/payment secrets |
+| Preferences | localStorage | Small public saved-ID preferences; theme follows device via CSS; no auth/payment secrets |
 
 ## Upload lifecycle
 

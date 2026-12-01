@@ -1,3 +1,5 @@
+import { Answers } from "@/components/answers";
+import { Search } from "lucide-react";
 import { reportCatalogFailure } from "@/platform/monitoring/report";
 import Link from "next/link";
 import Image from "next/image";
@@ -48,6 +50,24 @@ export default async function Home() {
               <br className="desktop-break" /> independent creators. Made to
               make it yours.
             </p>
+            <form action="/marketplace" role="search" className="hero-search">
+              <Search size={21} aria-hidden="true" />
+              <input
+                name="q"
+                aria-label="Find digital products and designs"
+                placeholder="Templates, fonts, your next big idea…"
+                maxLength={100}
+              />
+              <button type="submit" aria-label="Search the marketplace">
+                <ArrowUpRight size={22} />
+              </button>
+            </form>
+            <div className="hero-quick-links">
+              <span>Explore:</span>
+              <Link href="/categories/templates">Templates</Link>
+              <Link href="/categories/ui-kits">UI kits</Link>
+              <Link href="/categories/fonts">Fonts</Link>
+            </div>
             <div className="hero-buttons">
               <Button asChild>
                 <Link href="/marketplace">
@@ -116,7 +136,7 @@ export default async function Home() {
         <div className="category-grid">
           {categories.map((c, i) => (
             <Link
-              href={`/marketplace?category=${c.slug}`}
+              href={`/categories/${c.slug}`}
               className={`category-item category-tone-${i}`}
               key={c.slug}
             >
@@ -232,8 +252,8 @@ export default async function Home() {
               </li>
             </ul>
             <Button asChild>
-              <Link href="/sell">
-                Discover selling on VALUES <ArrowUpRight size={16} />
+              <Link href="/seller/products/new">
+                Prepare a digital product <ArrowUpRight size={16} />
               </Link>
             </Button>
             <span className="creator-note">
@@ -273,6 +293,7 @@ export default async function Home() {
           ))}
         </div>
       </section>
+      <Answers />
       <section className="closing-note container">
         <span className="closing-star">✳</span>
         <p>

@@ -206,6 +206,38 @@ describe.skipIf(!run)(
         process.env.APP_ENV = "test";
       }
     });
+    it("sitemap projection excludes concepts and hidden inventory", async () => {
+      const { getIndexableCatalogPaths } =
+        await import("@/modules/catalog/service");
+      expect(await getIndexableCatalogPaths()).toEqual([]);
+      await db.product.update({
+        where: { id: publishedId },
+        data: { isPreview: false },
+      });
+      try {
+        expect(
+          (await getIndexableCatalogPaths()).map((p) => p.path).sort(),
+        ).toEqual([
+          "/categories/test-templates",
+          "/products/published-test",
+          "/stores/test-studio",
+        ]);
+        await db.store.update({
+          where: { id: storeId },
+          data: { active: false },
+        });
+        expect(await getIndexableCatalogPaths()).toEqual([]);
+      } finally {
+        await db.store.update({
+          where: { id: storeId },
+          data: { active: true },
+        });
+        await db.product.update({
+          where: { id: publishedId },
+          data: { isPreview: true },
+        });
+      }
+    });
     it("database rejects negative money and unapproved publication", async () => {
       await expect(
         db.product.update({

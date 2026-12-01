@@ -148,3 +148,33 @@ export async function getStore(slug: string) {
       }
     : null;
 }
+// Always excludes development concepts, even if a preview flag is misconfigured.
+export async function getIndexableCatalogPaths(): Promise<
+  { path: string; updatedAt?: Date }[]
+> {
+  const rows = await getDb().product.findMany({
+    where: { ...visible(), isPreview: false },
+    take: 5000,
+    orderBy: { id: "asc" },
+    select: {
+      slug: true,
+      updatedAt: true,
+      category: { select: { slug: true } },
+      store: { select: { slug: true } },
+    },
+  });
+  const paths = new Map<string, { path: string; updatedAt?: Date }>();
+  for (const row of rows) {
+    paths.set(`/products/${row.slug}`, {
+      path: `/products/${row.slug}`,
+      updatedAt: row.updatedAt,
+    });
+    paths.set(`/stores/${row.store.slug}`, {
+      path: `/stores/${row.store.slug}`,
+    });
+    paths.set(`/categories/${row.category.slug}`, {
+      path: `/categories/${row.category.slug}`,
+    });
+  }
+  return [...paths.values()];
+}

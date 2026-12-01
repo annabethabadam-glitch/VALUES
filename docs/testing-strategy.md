@@ -1,10 +1,23 @@
 # Testing strategy
 
-Status: 23 unit, 13 real PostgreSQL/API integration and 16 desktop/mobile E2E cases
-passed for the first increment. Formatting/lint/typecheck/build and audit also passed.
+Status: 39 unit, 14 real PostgreSQL/API integration and 28 desktop/mobile E2E cases
+passed for the latest glass/discovery/local-draft increment (81 total). Formatting/lint/typecheck/build and audit also passed.
 Full financial/auth/storage suites below remain planned, not claimed covered.
 Integration tests explicitly skip without a suitable local DB; recorded run had no skips.
 See [progress](progress-tracker.md) for scope and environment limitations.
+
+## Current additional regression coverage
+
+Unit: explicit production indexing gates and blocked origins, safe canonical paths,
+script-safe JSON-LD, metadata bounds, actual blob-size validation, raster-only previews,
+per-file/aggregate/count/format limits and corrupted draft records. Real database test:
+sitemap projection excludes concepts/hidden stores and selects visible live product/store/
+category routes. Browser tests verify both device themes, horizontal viewport fit and axe
+samples across home/workspace/category/search/detail; actual file content survives IndexedDB
+reload/restore and confirmed deletion removes saved records. Unsupported formats, active SVG
+preview attempts and unavailable IndexedDB report failure, not successful cloud upload.
+Preview metadata/robots/empty sitemap, parseable matching FAQ and generated social PNG checked.
+There is no real crawler/indexing or AI-engine citation evidence. See [discoverability](discoverability.md).
 
 ## Layers
 

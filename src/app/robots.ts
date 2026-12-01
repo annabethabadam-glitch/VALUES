@@ -1,4 +1,22 @@
 import type { MetadataRoute } from "next";
+import { canIndex, canonicalUrl } from "@/modules/seo/config";
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", disallow: "/" } };
+  if (!canIndex()) return { rules: { userAgent: "*", disallow: "/" } };
+  return {
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: [
+        "/api/",
+        "/buyer/",
+        "/seller/",
+        "/staff/",
+        "/saved",
+        "/marketplace?",
+        "/checkout",
+        "/downloads/",
+      ],
+    },
+    sitemap: canonicalUrl("/sitemap.xml"),
+  };
 }

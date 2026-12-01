@@ -3,6 +3,10 @@
 Backlog baseline; first increment partially addresses V-002/V-050/V-051/V-052/V-092.
 These stories are not all accepted: local saves are not an account wishlist, static guides
 are not a CMS, and catalog reads are not a complete moderated marketplace. See progress.
+A subsequent owner-requested discovery/design increment adds native device themes,
+glassmorphism, category landing pages, technical SEO/answers/schema and real local file
+drafts. V-040 remains incomplete: local attachment is not authenticated cloud upload.
+V-092 remains partial: no legal/CMS/production indexing approval or ranking evidence.
 P0 foundation/integrity; P1 required commercial scope,
 not permission to omit at launch. Refine stories before coding; full criteria in the PRD.
 

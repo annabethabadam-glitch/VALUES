@@ -13,6 +13,12 @@ returns 400; unavailable database returns 503 without fallback inventory or priv
 
 ## Conventions
 
+Technical discovery routes are implemented separately: `/robots.txt`, `/sitemap.xml`,
+`/opengraph-image` (PNG) and `/llms.txt` (plain text, experimental). They contain public
+information only and use launch indexing gates. The creator preparation form at
+`/seller/products/new` writes to the browser IndexedDB, **not an upload API**. No server
+receives attached files or metadata. See [discoverability](discoverability.md).
+
 Base `/api/v1`; JSON except raw webhooks/direct object uploads. Realm-specific HttpOnly
 secure session cookies. Validate with Zod; reject caller-supplied privilege/status/owner
 fields. Unsafe cookie-authenticated writes require CSRF/origin checks. Webhooks use provider

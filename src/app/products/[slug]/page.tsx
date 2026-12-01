@@ -1,3 +1,9 @@
+import {
+  pageMetadata,
+  breadcrumbSchema,
+  canonicalUrl,
+} from "@/modules/seo/config";
+import { JsonLd } from "@/components/seo/json-ld";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -14,7 +20,12 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const p = await getProduct(slug);
-  return { title: p?.title ?? "Resource not found" };
+  return pageMetadata(
+    p?.title ?? "Resource not found",
+    p?.description ?? "Find digital creative resources on VALUES.",
+    `/products/${encodeURIComponent(slug)}`,
+    { private: !p || p.isPreview },
+  );
 }
 export default async function ProductDetail({
   params,
@@ -30,6 +41,27 @@ export default async function ProductDetail({
   });
   return (
     <div className="container marketplace-content">
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Marketplace", path: "/marketplace" },
+          { name: product.title, path: `/products/${product.slug}` },
+        ])}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": product.isPreview ? "CreativeWork" : "Product",
+          name: product.title,
+          description: product.description,
+          url: canonicalUrl(`/products/${product.slug}`),
+          image: canonicalUrl(product.previewPath),
+          ...(product.isPreview
+            ? { creativeWorkStatus: "Development concept" }
+            : { category: product.category.name }),
+        }}
+      />
+
       <div className="breadcrumbs" style={{ marginTop: 29 }}>
         <Link href="/">Home</Link>
         <span>/</span>

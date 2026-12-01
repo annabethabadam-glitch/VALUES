@@ -9,6 +9,9 @@ import {
   Menu,
   X,
   ChevronDown,
+  Upload,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { Dialog } from "radix-ui";
 import { SavedCount } from "./saved";
@@ -40,9 +43,14 @@ export function Header() {
             <kbd>↵</kbd>
           </form>
           <div className="header-actions">
-            <Link className="seller-link" href="/sell">
-              Sell on VALUES <ArrowUpRight size={14} />
+            <Link className="seller-link" href="/seller/products/new">
+              <Upload size={15} /> Upload a design
             </Link>
+            <span className="theme-indicator" title="Theme follows your device">
+              <Sun className="theme-light-icon" size={17} />
+              <Moon className="theme-dark-icon" size={17} />
+              <span>Device theme</span>
+            </span>
             <span className="action-divider" />
             <Link
               href="/saved"
@@ -89,6 +97,7 @@ export function Header() {
                     ["/categories", "All categories"],
                     ["/journal", "The creative journal"],
                     ["/saved", "Saved collection"],
+                    ["/seller/products/new", "Upload a design"],
                     ["/sell", "Sell on VALUES"],
                   ].map(([href, title]) => (
                     <Dialog.Close asChild key={href}>

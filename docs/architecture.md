@@ -2,7 +2,7 @@
 
 Status: first catalog increment implemented; remaining architecture is the target design. Decisions: [overview](project-overview.md).
 
-Implemented: Next.js/React/TypeScript/Tailwind/Radix UI, Prisma 7 PostgreSQL adapter, catalog services and read-only APIs, public pages and local saved preferences. Sentry hooks coded but external delivery unverified. Auth/finance/storage/jobs remain unimplemented. See [progress](progress-tracker.md).
+Implemented: Next.js/React/TypeScript/Tailwind/Radix UI, Prisma 7 PostgreSQL adapter, catalog services and read-only APIs, public pages and local saved preferences. Sentry hooks coded but external delivery unverified. Technical SEO/JSON-LD, native device themes and local-only creator drafts (validated browser IndexedDB blobs) are implemented. Auth/finance/private cloud storage/jobs remain unimplemented. See [progress](progress-tracker.md).
 
 ## Stack and tradeoffs
 

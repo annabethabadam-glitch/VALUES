@@ -21,19 +21,44 @@ That does not select any unresolved commercial/provider policy.
 | CI | Documentation and application workflows authored; hosted execution/branch protections not verified |
 | Local preview | Production-optimized Next.js server binds 0.0.0.0:3000; local DB remains loopback-only |
 
-## Validation evidence
+## Implemented second increment: glass, discoverability and local preparation
+
+- Owner-requested violet/teal glassmorphism: translucent cards/header/panels, richer category
+  colours and native device-following light/dark; reduced-motion and solid-surface fallbacks.
+- Prominent hero and header GET search; dedicated `/categories/[slug]` landing pages linked
+  from home/category directory, matching server-side catalog visibility and category filters.
+- `/seller/products/new`: actual product-file/design-preview attachment, metadata/category
+  validation and explicit browser IndexedDB save/reload/restore/confirmed delete. 25 MB/file,
+  50 MB/draft, 12 attachments. Raster-only canvas previews. Local blobs are not cloud uploads,
+  encrypted backups, malware-scanned inventory or moderated public listings.
+- Unique metadata/canonicals/social cards, safe truthful JSON-LD (Organization/WebSite,
+  breadcrumbs/Article/visible FAQ; concepts use CreativeWork), gated sitemap/robots and an
+  experimental public `/llms.txt`. No invented reviews/offers/dates or ranking promises.
+- Indexing stays off for previews; real production indexing requires explicit launch/domain/
+  environment flags. Seller/buyer/saved and filtered searches stay noindex. See
+  [discoverability](discoverability.md) for operational review and scale limits.
+
+## Validation evidence (latest second-increment run)
 
 - Clean locked install with npm 11; schema WASM validation and Prisma client generation passed.
 - Formatting, ESLint (zero warnings), strict typecheck and optimized production build passed.
-- **23 unit tests + 13 real PostgreSQL/API integration tests passed**, no skips in recorded run.
+- **39 unit tests + 14 real PostgreSQL/API integration tests passed**, no skips in recorded run.
   Integration tests created/dropped their own database; they did not mutate preview inventory.
-- **16 Playwright cases passed** across desktop and mobile against the optimized build:
-  discovery, query/filter/reset, save/reload/remove, product/store, journal/404 and mobile menu/layout.
+- **28 Playwright cases passed** across desktop and mobile against the optimized build:
+  discovery, query/filter/reset, save/reload/remove, product/store, journal/404, mobile menu/layout,
+  light/dark theme + axe, category landing/hero search, actual local blob bytes after reload,
+  confirmed deletion, unsupported/SVG-preview rejection, unavailable storage and SEO/schema.
+- **81 automated cases total passed**, with no skipped integration cases in this run.
+  The optimized production build was cold-built before the full browser run (28/28 in 3.3 min).
 - `npm audit` reported **0 known vulnerabilities** at the recorded check. `effect` is pinned
   to patched 3.22.5 through an override; re-evaluate compatibility/advisories on upgrades.
 - Documentation/link/scope validation and Git whitespace checks run before commit.
 - Axe samples on home, marketplace and product detail passed with **no automated WCAG
-  A/AA violations** at desktop/mobile viewports. This is not full manual WCAG certification.
+  A/AA violations** at desktop/mobile viewports. Additional light/dark samples cover the
+  creator workspace and category detail; ad-hoc desktop light/dark samples of about/sell/
+  journal/article/category directory/saved/buyer placeholder/store also found no violations.
+  Screenshots reviewed for desktop light/dark home, mobile dark home and creator workspace.
+  This is not full manual WCAG certification.
 
 ## Restrictions and deviations
 
@@ -46,7 +71,8 @@ those files and screenshots are outside Git. Use normal Playwright browser setup
 
 Initial bounded offset pages (maximum page 100, limit 24), substring search and flat discovery
 category families are deliberate first-increment reductions, not completed full-text search,
-hierarchical 22-category administration or scale validation. No real product files exist.
+hierarchical 22-category administration or scale validation. Public catalog files remain
+concepts; only user-selected local drafts contain actual files. No cloud product masters exist.
 Source maps/stack detail are withheld by the conservative telemetry policy pending privacy review.
 
 ## Still not implemented / launch blockers

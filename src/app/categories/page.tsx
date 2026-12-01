@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/modules/seo/config";
 import { reportCatalogFailure } from "@/platform/monitoring/report";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -5,7 +6,11 @@ import { getCategories } from "@/modules/catalog/service";
 import { CategoryIcon } from "@/components/category-icon";
 import { CatalogStatus } from "@/components/catalog-status";
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Browse categories" };
+export const metadata = pageMetadata(
+  "Browse digital product categories",
+  "Explore digital templates, graphics, typography, UI kits, planners, printables and mockups. Find compatible creative resources by category.",
+  "/categories",
+);
 export default async function Categories() {
   let categories = null;
   try {
@@ -30,7 +35,7 @@ export default async function Categories() {
       {categories ? (
         <div className="category-browser">
           {categories.map((c) => (
-            <Link href={`/marketplace?category=${c.slug}`} key={c.slug}>
+            <Link href={`/categories/${c.slug}`} key={c.slug}>
               <CategoryIcon name={c.icon} />
               <h2>{c.name}</h2>
               <p>{c.description}</p>

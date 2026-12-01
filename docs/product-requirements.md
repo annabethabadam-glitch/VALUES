@@ -4,6 +4,16 @@ Status: requirements baseline; discovery/catalog foundation partially implemente
 scope is preserved; phased delivery does not waive launch requirements. Current evidence
 is in [progress](progress-tracker.md); PR01–PR18 are not all accepted or complete.
 
+## Owner-requested discovery/design increment
+
+2026-12-01: glassmorphism/attractive colour, device-following light/dark, categories/search,
+product/design preparation and SEO/AEO/GEO. Implemented as glass surfaces, real category
+landing routes, hero/header search, visible capability answers and truthful structured data.
+Files and design previews save **locally only** with browser IndexedDB. This does not satisfy
+PR04/PR17 private cloud upload, ownership, malware scanning or reviewed publication. Those
+remain gated by authentication, approved storage and server-authorized workflows.
+SEO means technical readiness and original helpful content, never ranking/citation promises.
+
 ## Personas
 
 Buyer: discover compatible licensed resources, purchase safely, re-download, review and refer.

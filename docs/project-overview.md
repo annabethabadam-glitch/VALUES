@@ -11,8 +11,11 @@ Tagline: **Discover. Create. Exchange.**
 ## Current delivery
 
 The initial repository contained only a README. This change advances it to a working
-read-only catalog and original public frontend. Commercial, authentication, file and
-financial workflows remain pending. The detailed evidence is in the progress tracker.
+read-only catalog and original public frontend. The later owner-requested glass/device-theme/discovery update adds technical SEO and a
+real local-only file/draft preparation workspace. Authenticated cloud upload, commercial
+and financial workflows remain pending. The detailed evidence is in the progress tracker.
+
+See [discoverability operations](discoverability.md) for SEO/AEO/GEO gates and limits.
 
 ## Recommended baseline
 

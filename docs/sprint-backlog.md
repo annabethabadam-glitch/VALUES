@@ -21,6 +21,13 @@ Goal: resolve architecture/commercial uncertainty and establish reproducible sec
 | S0-11 / V-001 UX review | Search/product/store/checkout/library/editor/moderation wireframes reviewed with representative users | Public UI implemented; user research/remaining workspace wireframes pending |
 | S0-12 / V-001 Sprint 1 refinement | Sized identity stories/negative cases, dependencies, capacity commitment and demo plan | Not started |
 
+## Delivered additional owner-requested slice
+
+Glass/device-theme/discovery + local product preparation: dedicated categories, prominent
+search, technical SEO/answers/structured data and real IndexedDB draft blobs. Preview
+indexing remains disabled. Cloud upload/moderation/auth stories are not marked complete.
+Current regression evidence is maintained in [progress](progress-tracker.md).
+
 ## Owner questions for review
 
 1. Legal entity country and first buyer/seller markets?

@@ -1,6 +1,11 @@
+import { pageMetadata } from "@/modules/seo/config";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-export const metadata = { title: "A home for what you make" };
+export const metadata = pageMetadata(
+  "A home for your digital products",
+  "Learn about selling digital products on VALUES. Prepare files, clear previews and license details before seller onboarding opens.",
+  "/sell",
+);
 export default function Sell() {
   return (
     <article className="prose-page">
@@ -27,6 +32,15 @@ export default function Sell() {
         transparent earnings. Sellers will register separately from buyers and
         complete an approval process before publishing.
       </p>
+      <h2>Start with a local product draft.</h2>
+      <p>
+        Attach real product files and design previews, select a category and
+        save your work on this device. Nothing is uploaded to VALUES or made
+        public. Browser storage is temporary, so keep your original files.
+      </p>
+      <Link href="/seller/products/new" className="button button-primary">
+        Prepare a digital product <ArrowRight size={15} />
+      </Link>
       <h2>What to prepare</h2>
       <ul>
         <li>Your store name, description and original visual identity.</li>

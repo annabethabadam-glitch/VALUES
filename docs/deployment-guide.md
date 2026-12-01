@@ -16,6 +16,22 @@ The deployment sequence below remains pending for external infrastructure.
 Untrusted previews never inherit production credentials. Decide staging concurrency/reset
 strategy without destructive access to production. Protect any preview containing private data.
 
+## SEO release gate and browser-local data
+
+Set `NEXT_PUBLIC_APP_URL` to the approved HTTPS canonical domain before building. Keep
+`SEO_INDEXING_ENABLED=false` for this development preview. Public indexing requires all of:
+`SEO_INDEXING_ENABLED=true`, `APP_ENV=production`, `CATALOG_MODE=live`, no preview/development
+`VERCEL_ENV` and an HTTPS non-local/non-IP/non-sandbox/non-vercel custom domain. This is an
+additional operator gate, not proof of legal, security or commercial launch readiness.
+Rebuild/redeploy after changing these flags because root metadata/robots/editorial routes
+can be generated at build time. Validate on the actual host before requesting indexing.
+Buyer/seller/saved pages and filtered search stay noindex even when public indexing is on.
+
+Local drafts belong to a browser profile and origin. Changing preview hosts/domains will
+not migrate them; browser clearing/eviction can remove them. They are not a cloud backup.
+No additional file-storage credentials are needed for the current local-only workspace.
+Full [SEO/AEO/GEO operations and limits](discoverability.md) apply.
+
 ## Approved execution sequence (not performed yet)
 
 1. Owner selects Vercel team/project, canonical domain, region, spend and release authority.

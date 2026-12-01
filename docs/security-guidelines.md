@@ -10,6 +10,22 @@ quarantine/master, application/external worker. Main threats: credential abuse, 
 grant escalation, CSRF/XSS, malicious archives, leaked signed URLs, duplicate financial
 posting, payout races, referral fraud and operator misuse.
 
+## Local draft and discoverability boundaries
+
+Creator preparation is not an authenticated seller realm or a server write API. User files
+stay as browser IndexedDB blobs: no cloud transmission, moderation, scanner or entitlement.
+Extension/type/size limits improve UX only, not safety certification. Raster images render
+to canvas; HTML/SVG are never embedded as active previews. The UI warns about shared-device
+access, browser eviction and original-file backups. Same-origin XSS could expose local data;
+never store credentials/signed URLs here. Save/delete must report transaction completion,
+not just a successful IndexedDB request. IndexedDB unavailability fails explicitly.
+
+JSON-LD serializes `<`, `>`, `&` and Unicode line separators safely; canonical paths reject
+external/protocol-relative/backslash URLs. Indexing requires an explicit live-production
+flag and real HTTPS origin. Seller/buyer/saved/filtered-search pages remain noindex.
+Robots/noindex are discoverability hints, **not access control**; add real auth before cloud
+workspaces hold private information. See [discoverability](discoverability.md).
+
 ## Permission baseline
 
 | Operation | Buyer | Seller | Admin | Super Admin |
