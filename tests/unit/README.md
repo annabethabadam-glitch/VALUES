@@ -13,3 +13,7 @@ Staff authority contracts also cover delegation denial, strict acceptance fields
 Four-entry navigation configuration tests ensure four labels/paths, only buyer/seller public
 signup, separate buyer/seller realms and shared staff realm, and no privilege conferred by
 a section ID. These are navigation tests, not a substitute for real MFA/authorization tests.
+
+Offline deployment diagnostics have subprocess tests for redaction, environment/argument
+validation, no implicit dotenv, exit statuses and non-bypassable missing-capability gates.
+These never connect to or provision external services.

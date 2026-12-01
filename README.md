@@ -87,6 +87,16 @@ and apply reviewed migrations with `npm run db:migrate`. Preview seeding refuses
 or production databases. Do not run local migration helper against a Prisma-managed DB;
 use a fresh local cluster or reconcile migration history explicitly.
 
+## Deployment preparation (held)
+
+The owner chose services first before deployment. UK registration is owner-stated; budget,
+hosted database/email setup and exact market exclusions remain unresolved. No VALUES
+Vercel project or deployment has been created. The read-only, offline command
+`npm run deploy:check -- staging` (or `-- public-launch`) reports configuration and code
+blockers without printing credentials or contacting providers. **Exit 1 is expected today**;
+this is not a deploy command and flags cannot bypass missing hosted auth/commerce.
+See [service setup and approvals](docs/service-setup.md).
+
 ## Quality checks
 
 ```sh

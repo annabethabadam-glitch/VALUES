@@ -25,7 +25,8 @@
     "db:seed:preview": "node scripts/seed-preview.mjs",
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",
-    "auth:bootstrap": "node scripts/bootstrap-staff.mjs"
+    "auth:bootstrap": "node scripts/bootstrap-staff.mjs",
+    "deploy:check": "node scripts/check-deployment.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",

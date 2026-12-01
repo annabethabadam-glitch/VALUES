@@ -51,3 +51,11 @@ security acceptance remain open. See [setup](identity-development.md).
 6. Approve separate auth realms, proposed infrastructure and original design direction?
 
 Prepared is not Accepted. No feature/provider is complete based on a mock or installed SDK.
+
+## Services-first preparation
+
+Owner-stated UK registration and public-launch/Vercel-address preference are recorded.
+Deployment is held after the owner selected services first; budget/email/provider/market
+policy remain unresolved. Offline redacted deployment diagnostics and tested fail-closed
+release gates are implemented. This is preparation, not accepted external infrastructure or
+a completed auth/email integration. See [service setup](service-setup.md).

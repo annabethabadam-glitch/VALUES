@@ -1,9 +1,20 @@
 # Deployment guide
 
 Status: a local production build and live Arena preview now work. Vercel connector is
-enabled; no project has been inspected, created, linked or deployed. No external service
+enabled; read-only team/project listing was performed and no matching VALUES project was
+found. No project was created, linked or deployed; other projects were not changed. No external service
 secrets were read/requested. Local database credentials are generated into ignored files.
 The deployment sequence below remains pending for external infrastructure.
+
+## Services-first hold and offline checks
+
+The owner selected configure-services-first rather than deploy the incomplete UI. UK
+business registration is owner-stated; website address preference is `.vercel.app`. Budget,
+transactional-email sender/provider and exact market exclusions remain unresolved. Run
+`npm run deploy:check -- staging` or `npm run deploy:check -- public-launch` for safe offline
+configuration diagnostics. Exit 1 is expected: this revision cannot enable hosted auth or
+commercial launch. No values/URLs/credentials are printed and no services are contacted.
+See [service setup](service-setup.md) for status meanings, limitations and approval sequence.
 
 ## Environments
 

@@ -5,7 +5,33 @@ Baseline `21ead39a1c3d453f5180188857b610b591bee64a`.
 The owner authorized incremental frontend/backend implementation after the planning review.
 That does not select any unresolved commercial/provider policy.
 
-## Latest increment: four explicit login sections
+## Latest increment: services-first deployment readiness
+
+Owner requested a public launch using a Vercel-provided address, then selected “Configure
+services first” instead of creating a project/deploying the UI without services. UK business
+registration is owner-stated. Budget/email-sender choices were skipped and remain open.
+Requested country exclusions are recorded, not implemented: the “Arabic countries” list
+and buyer/seller/browsing scope are unconfirmed. Provider/legal coverage is also unresolved.
+Read-only Vercel team/project listing found no matching VALUES project; no other projects
+were changed, no hosted secrets were read, and no resources/deployments were created.
+
+Added `npm run deploy:check -- staging|public-launch [--json]`: offline, read-only process-
+environment diagnostics with fixed messages and no credential/URL output. Syntax/presence
+is labeled configured, never provider-verified. Invalid/local/placeholder origins and DB
+URLs, explicit TLS-mode configuration, trusted origins, indexing/live catalog, secret length
+and recognized public-secret exposure are checked. Code-level missing-hosted-auth and
+commerce blockers cannot be cleared with forged environment approvals. Manual provider,
+backup/restore, monitoring, budget/project and legal evidence stays explicitly unresolved.
+Exit 1 (blocked) is expected; no DNS/network/database/migration/deployment operations run.
+
+Validation: **83 unit + 40 real PostgreSQL integration = 123 Vitest cases passed**, no skips.
+Thirty new black-box CLI cases cover redaction, malformed/unsafe configuration, argument
+handling, isolation from local dotenv, JSON/human output, nonzero exit status, non-bypassable
+capability gates and parity with actual hosted auth refusal. Formatting, lint and strict
+typecheck passed. No browser rerun or hosted integration is claimed for a script/docs-only
+change. See [service setup](service-setup.md). Deployment is held, not completed.
+
+## Previous increment: four explicit login sections
 
 Owner requested four login sections. `/login` now presents Buyer, Seller, Admin and
 Super Admin, each with a dedicated form route: `/buyer/login`, `/seller/login`,

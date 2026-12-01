@@ -39,8 +39,8 @@ Examples below are proposals, not active business settings. No commission/reward
 
 | ID | Decision / recommendation | Evidence or approval needed | Blocks |
 | --- | --- | --- | --- |
-| D01 | Establish operating entity, launch buyer/seller countries and merchant-of-record responsibility | Owner and legal/accounting review; current location does not establish entity jurisdiction | Payments, taxes, contracts |
-| D02 | Evaluate Paystack first if a Nigerian entity and supported launch markets are confirmed; compare Flutterwave and Stripe | Written marketplace/digital-goods underwriting, country/currency/KYC/settlement/split/payout/refund eligibility and sandbox evidence | Checkout integration |
+| D01 | Owner states United Kingdom registration; exact buyer/seller markets and merchant-of-record responsibility unresolved | Registration not independently verified; exact exclusion list/scope, legal and accounting review still required | Payments, taxes, contracts |
+| D02 | Evaluate eligible UK digital-marketplace payment and seller-payout providers; no gateway selected | Written marketplace/digital-goods underwriting, country/currency/KYC/settlement/split/payout/refund eligibility and sandbox evidence | Checkout integration |
 | D03 | One charge/accounting currency at launch; multi-currency later | Owner chooses supported currency after D01/D02; tax-inclusive/exclusive pricing, fee ownership, FX and rounding policy | Pricing and checkout |
 | D04 | Configurable fixed first-qualifying-purchase referral reward; programme disabled until approved | Amount/currency, minimum, cap, attribution model/window, hold, expiry, refund rules and cashout threshold | Referral activation |
 | D05 | AWS S3 private versioned buckets as baseline; compare R2 for egress economics | Region/residency, file types/size/count, transfer/storage limits, budget and recovery proof | Upload/delivery |
@@ -104,3 +104,12 @@ changes, immediate session revocation, recent-MFA checks, transactional last-own
 and append-only audit now work. No default privileged accounts are provisioned and no public
 staff signup exists. Production/Vercel auth remains closed pending real email, recovery and
 security review. Seller approval is next, not delivered. See [staff management](staff-management.md).
+
+## Latest owner deployment decisions
+
+Public launch is the target; a Vercel-provided website address is preferred. After requesting
+deployment the owner chose services first, so deployment/project creation is held. Budget
+and email sender/provider are unconfirmed. UK registration is owner-stated. Requested
+country exclusions are recorded without expanding the ambiguous “Arabic countries” label
+or choosing buyer/seller/browsing scope. No country restrictions are active. See the
+[service setup and offline readiness checker](service-setup.md).

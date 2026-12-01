@@ -1,5 +1,13 @@
 # Testing strategy
 
+Latest script/docs increment: **83 unit + 40 disposable PostgreSQL integration = 123 Vitest
+cases passed**, no skips; formatting/lint/typecheck passed. Thirty new CLI subprocess cases
+check offline diagnostics, safe output, strict arguments, missing/unsafe environment inputs,
+explicit TLS-mode syntax, no local dotenv loading, public-secret detection and hosted-auth/
+commerce gates that flags cannot clear. Configured values are never called verified. No
+browser or hosted-service rerun is claimed for this non-UI change. See
+[service preparation](service-setup.md). Historical UI validation follows.
+
 Status: latest four-login UI increment passed **53 unit + 40 real PostgreSQL integration
 (93 Vitest cases)**, and **10/10 targeted desktop/mobile account-entry/authentication E2E
 cases** on a cold optimized build, with no skips. New browser checks cover all four dedicated
