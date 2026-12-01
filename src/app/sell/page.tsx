@@ -58,10 +58,11 @@ export default function Sell() {
       </ul>
       <h2>Onboarding isn’t open yet.</h2>
       <p>
-        We are implementing the marketplace in reviewed increments. Seller
-        registration, file uploads, commissions and payouts are not active in
-        this build. No seller information is collected by this page, and no
-        payment or earnings promises are made.
+        We are implementing the marketplace in reviewed increments. Development
+        seller registration and email-verified login are available, but they do
+        not approve a seller application. Cloud file uploads, commissions and
+        payouts are not active in this build. No seller information is collected
+        by this page, and no payment or earnings promises are made.
       </p>
       <Link
         href="/journal/digital-product-checklist"

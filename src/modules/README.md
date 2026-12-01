@@ -5,3 +5,5 @@ Public projections enforce publication, approval, active store/seller/category a
 isolation. Other domains are not implemented; see docs/progress-tracker.md for scope.
 
 SEO metadata/indexing/JSON-LD policies and local draft metadata/file contracts/IndexedDB adapter are implemented; there is no server upload service.
+
+The identity module implements separate Better Auth realms, local-only mail, session/reset/MFA/permission policy and audited bootstrap; production auth is gated off.

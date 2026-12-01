@@ -23,9 +23,9 @@ test("login and sign-up keep buyer and seller choices separate", async ({
   await expect(
     choices.getByRole("link", { name: /I’m a seller/ }),
   ).toHaveAttribute("aria-current", "page");
-  await expect(page.getByRole("status")).toContainText(
-    "Seller login is not open yet",
-  );
+  await expect(
+    page.getByRole("textbox", { name: "Email address", exact: true }),
+  ).toBeVisible();
   await page
     .getByRole("navigation", { name: "Account access" })
     .getByRole("link", { name: "Sign up", exact: true })
@@ -36,9 +36,9 @@ test("login and sign-up keep buyer and seller choices separate", async ({
   ).toHaveAttribute("aria-current", "page");
   await choices.getByRole("link", { name: /I’m a buyer/ }).click();
   await expect(page).toHaveURL(/\/buyer\/signup$/);
-  await expect(page.getByRole("status")).toContainText(
-    "Buyer sign-up is not open yet",
-  );
+  await expect(
+    page.getByRole("textbox", { name: "Name", exact: true }),
+  ).toBeVisible();
   await page.reload();
   await expect(
     choices.getByRole("link", { name: /I’m a buyer/ }),
@@ -50,7 +50,7 @@ test("login and sign-up keep buyer and seller choices separate", async ({
   await expect(page).toHaveURL(/\/buyer\/login$/);
   await expect(
     page.locator('input[type="password"], input[type="email"]'),
-  ).toHaveCount(0);
+  ).toHaveCount(2);
 });
 
 test("both entry modes and realm pages are accessible, responsive and non-indexable", async ({

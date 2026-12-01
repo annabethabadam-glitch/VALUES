@@ -52,6 +52,15 @@ Full [SEO/AEO/GEO operations and limits](discoverability.md) apply.
 10. Owner authorizes production only after PRD gates; controlled expand/contract migration,
     compatible web/worker deployment, smoke test, monitoring and release record.
 
+## Identity release restrictions
+
+The identity foundation currently enables **only local non-production development** with
+`AUTH_EMAIL_MODE=local`, a private >=48-character random `AUTH_SECRET`, exact `AUTH_BASE_URL`
+and explicitly trusted additional origins. All Vercel environments and APP_ENV=production
+fail closed until a real delivery adapter/release policy is implemented. A successful Next
+optimized build does not mean production login/email is available. Follow [identity setup](identity-development.md).
+No accounts are seeded automatically. Never deploy test credentials or local mail artifacts.
+
 ## Configuration inventory
 
 Database pooled/direct URLs; separate realm auth secrets/base URLs; trusted app origins;

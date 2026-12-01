@@ -27,6 +27,15 @@ Never mistake local drafts or public concept art for secure private product deli
 | Cached resources | Cache Storage/service worker | Explicit public static/font/preview/page allowlist |
 | Preferences | localStorage | Small public saved-ID preferences; theme follows device via CSS; no auth/payment secrets |
 
+## Identity data is not an offline asset
+
+Identity credentials, session state and MFA records are in independent PostgreSQL realm
+tables. Cookies are HttpOnly/host-only/SameSite, never copied to IndexedDB/localStorage.
+Sensitive local-development verification/recovery email artifacts are ignored operator files,
+not public assets/CDN content or a production mail queue. Browser draft/collection storage
+is origin/profile scoped, not account-owned; logging out does not transfer or authorize it.
+See [identity development](identity-development.md) for cleanup/privacy limits.
+
 ## Upload lifecycle
 
 1. Active seller/owner validation and configured file/type/size/count/quota checks including

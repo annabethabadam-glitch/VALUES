@@ -2,7 +2,7 @@
 
 **Discover. Create. Exchange.** A digital-first multi-vendor marketplace in development.
 
-## Current increment: glass marketplace + local creator drafts, not a commercial launch
+## Current increment: separate identity foundation, not a commercial launch
 
 - Responsive violet/teal glass marketplace; light/dark follows the device automatically.
 - Dedicated category landing pages, hero/header search and server search/filter/sort/pagination.
@@ -14,12 +14,22 @@
 - Sentry SDK/error hooks with conservative event scrubbing; disabled without configured DSNs.
 - Unit, real PostgreSQL integration and desktop/mobile browser tests.
 
-**Not implemented:** buyer/seller/staff authentication, live seller onboarding/moderation,
-private cloud uploads/downloads, cart/checkout/payments, ledger/payouts/referrals and messaging.
-The account and selling pages explain this instead of collecting unhandled credentials.
-Both `/login` and `/signup` include “I’m a buyer” and “I’m a seller” choices, linking to
-separate buyer/seller entry routes. Selection remains consistent when switching modes;
-this is navigation only, not working authentication or a role/permission switch.
+**Implemented now:** Better Auth buyer/seller/staff realms with separate tables, signing
+secrets/cookies, verified registration, login, one-use email verification, password recovery,
+session revocation and protected account pages. Admin/Super Admin use the staff realm with
+mandatory TOTP or recovery-code verification and server-side current-grant checks.
+
+**Development only:** the only mail adapter writes sensitive verification/recovery links to
+an ignored local folder. No external email delivery is connected; production/Vercel auth
+fails closed. No default login accounts/passwords are created. The first local Super Admin
+is provisioned through controlled stdin bootstrap, then must enroll MFA. Read the
+[identity setup and limitations](docs/identity-development.md) before enabling it.
+
+**Still not implemented:** staff management, seller application/approval and moderation
+workflows, cloud product files, carts/checkout/payments, purchased-download entitlements,
+ledger/payouts/referrals and messaging. Account screens are protected development shells,
+not completed operational dashboards. Browser-local draft preparation remains public and
+is deliberately not treated as seller-authorized cloud storage.
 
 Preview listings are fictional concepts with original artwork and illustrative USD prices;
 not real inventory, sellers, files or sales. Production excludes concept rows. There is

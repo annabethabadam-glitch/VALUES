@@ -7,6 +7,10 @@ A subsequent owner-requested discovery/design increment adds native device theme
 glassmorphism, category landing pages, technical SEO/answers/schema and real local file
 drafts. V-040 remains incomplete: local attachment is not authenticated cloud upload.
 V-092 remains partial: no legal/CMS/production indexing approval or ranking evidence.
+Identity increment partially addresses V-003/V-010/V-011/V-012: local verification/recovery,
+revocable realm sessions, mandatory staff MFA and current grants, plus controlled first-owner
+bootstrap. Production mail, legal agreement capture, staff management and seller applications
+remain open. No commercial story is marked complete from these protected account shells.
 P0 foundation/integrity; P1 required commercial scope,
 not permission to omit at launch. Refine stories before coding; full criteria in the PRD.
 

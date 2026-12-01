@@ -17,6 +17,11 @@ and financial workflows remain pending. The detailed evidence is in the progress
 
 See [discoverability operations](discoverability.md) for SEO/AEO/GEO gates and limits.
 
+The next identity foundation is implemented locally: independent Better Auth realms,
+verified registration/recovery, staff MFA and server grant checks. Real email delivery,
+production authentication release and staff/seller operational management remain pending.
+See [identity setup](identity-development.md). No privileged defaults are provisioned.
+
 ## Recommended baseline
 
 Next.js App Router, React, strict TypeScript, Tailwind CSS and shadcn/ui; PostgreSQL with
@@ -39,7 +44,7 @@ Examples below are proposals, not active business settings. No commission/reward
 | D04 | Configurable fixed first-qualifying-purchase referral reward; programme disabled until approved | Amount/currency, minimum, cap, attribution model/window, hold, expiry, refund rules and cashout threshold | Referral activation |
 | D05 | AWS S3 private versioned buckets as baseline; compare R2 for egress economics | Region/residency, file types/size/count, transfer/storage limits, budget and recovery proof | Upload/delivery |
 | D06 | Ledger-backed scheduled seller payouts after settlement, refund hold and KYC; initially staff reviewed | Legal ability to hold/pay funds, provider support, cadence, threshold, reserve, fees, liability and negative-balance recovery | Seller finance |
-| D07 | Better Auth separate realm instances, database sessions; Neon PostgreSQL proposed | Same-email/session/reset/MFA isolation spike; hosting region and budget approval | Authentication scaffold |
+| D07 | Better Auth separate realm instances, database sessions; Neon PostgreSQL proposed | Local same-email/session/reset/MFA isolation proven; real delivery, hosting region and budget approval remain pending | Authentication scaffold |
 | D08 | Ready-made single-quantity digital items; versioned personal/commercial licenses | Terms, seats, update entitlement, external template-link policy, copyright and lawful refunds | Product contracts |
 | D09 | Select email provider and support operating model | Sender domain, support SLA, dispute/abuse owners | Verification/notifications |
 | D10 | Capacity and operational targets | Sellers/SKUs/orders/concurrency/egress, monthly budget and team capacity; approve RPO/RTO | Sizing/forecast |

@@ -12,7 +12,7 @@ Goal: resolve architecture/commercial uncertainty and establish reproducible sec
 | S0-02 / V-001 References/design | Public-source notes, original adaptation, tokens/components/content wireframe and review limits | Prepared; approval pending |
 | S0-03 / V-001 Architecture/PRD/database/modules | Cross-linked logical schema, financial/access/lifecycle invariants | Prepared; approval pending |
 | S0-04 / V-001 Commercial refinement | D01–D10 decisions and provider/legal owners, including market/entity/payment/currency/reward/storage/payout | Blocked on owner |
-| S0-05 / V-003 Auth spike | Same-email independent credentials/sessions/reset/verification, staff MFA, revocation, preview-origin tests | Next increment; G0 work authorization received |
+| S0-05 / V-003 Auth spike | Same-email independent credentials/sessions/reset/verification, staff MFA, revocation, preview-origin tests | Local Better Auth realm/session/reset/MFA spike implemented/tested; production mail/review pending |
 | S0-06 / V-004 Gateway/payout spike | Current provider docs/underwriting matrix; sandbox capture/refund/idempotency, actual payout eligibility evidence | Not started; D01/D02/D06 |
 | S0-07 / V-005 Storage/worker spike | Private denial, scoped multipart/resume/expiry, bounded scan/signing/restore and cost envelope | Not started; D05/infrastructure approval |
 | S0-08 / V-002 Scaffold/test toolchain | Supported Node/Next/Prisma/auth, lockfile, strict TS/lint/format, Vitest/Playwright/PostgreSQL baseline and CI | Scaffold/quality checks implemented; auth compatibility spike pending |
@@ -27,6 +27,15 @@ Glass/device-theme/discovery + local product preparation: dedicated categories, 
 search, technical SEO/answers/structured data and real IndexedDB draft blobs. Preview
 indexing remains disabled. Cloud upload/moderation/auth stories are not marked complete.
 Current regression evidence is maintained in [progress](progress-tracker.md).
+
+## Identity foundation delivered
+
+Verified development buyer/seller signup and login, one-use email links, recovery/revocation,
+staff-only provisioned login, mandatory TOTP/recovery codes, current-role/grant checks,
+per-session MFA assurance, 15-minute staff idle expiry and controlled stdin first-owner
+bootstrap. No default privileged users. Emails are local operator-delivered artifacts only.
+Next work: audited staff administration/last-owner protection, then seller applications and
+approved store ownership. See [setup](identity-development.md).
 
 ## Owner questions for review
 

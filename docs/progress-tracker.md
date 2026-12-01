@@ -5,21 +5,36 @@ Baseline `21ead39a1c3d453f5180188857b610b591bee64a`.
 The owner authorized incremental frontend/backend implementation after the planning review.
 That does not select any unresolved commercial/provider policy.
 
-## Latest account-entry update
+## Latest increment: separate development identity foundation
 
-Owner requested buyer/seller choices on both login and sign-up. `/login` and `/signup`
-now offer “I’m a buyer” / “I’m a seller” navigation. Separate `/buyer/login`,
-`/buyer/signup`, `/seller/login`, `/seller/signup` preserve the selected type when
-switching modes, highlight the current choice and explain that authentication is not open.
-Header account entry and mobile login/sign-up links reach these pages. No session,
-registration, role grant or credential collection is implied by choosing a type.
-All account-entry routes use private noindex metadata and existing glass/device themes.
+- Better Auth 1.7.29, separate buyer/seller/staff table sets, derived secrets and cookie names.
+  Same-email registration does not link realms, grant roles, approve sellers or attach stores.
+- Buyer/seller registration, mandatory verified email, login, one-use/expiring verification,
+  recovery with session revocation, logout/revoke-all and protected account shells.
+- Staff Admin/Super Admin are provisioned only out of band; no public signup or default
+  passwords. Controlled stdin first-owner bootstrap requires an empty local staff realm.
+- Mandatory TOTP/recovery verification and per-session MFA proof; current active/role/grants
+  checks, 30-minute fixed staff lifetime and 15-minute protected-access idle limit. Old
+  pre-enrollment sessions cannot inherit newly enabled MFA. No trust-device or disable shortcut.
+- Exact Origin checks, 16 KiB JSON limit, known-endpoint/field projections, HttpOnly Secure-on-
+  HTTPS cookies, no-store/noindex/no-referrer, atomic Postgres admission bounds and append-only
+  identity audit. No public token-bearing get-session endpoint.
+- **Local development only:** email links go to ignored private operator files, not an external
+  mail service. Production/Vercel auth fails closed. No preview staff account was auto-created.
+  Setup, bootstrap, rate-limit tradeoffs and remaining release gates are documented in
+  [identity development](identity-development.md).
 
-Validation for this update: 53 Vitest cases passed (39 unit + 14 real PostgreSQL integration),
-20 Playwright cases passed (4 new account-entry cases + 16 catalog regression cases),
-including desktop/mobile and light/dark account axe samples. Cold production build,
-ESLint, TypeScript, formatting and docs checks passed. The preceding glass-specific browser
-suite evidence below is from that increment, not a newly rerun full 32-case browser suite.
+Latest validation (2026-12-01): **43 unit + 25 real PostgreSQL integration = 68 Vitest cases**,
+no skips; **36/36 Playwright desktop/mobile cases passed** against a cold optimized build,
+including account choices/light-dark axe samples, actual verification/login/logout, realm
+isolation and staff MFA enrollment/subsequent challenge. **104 cases total passed.**
+Formatting, ESLint zero warnings, strict typecheck, Prisma WASM schema validation/client
+generation, cold production build and npm audit (0 known vulnerabilities) passed. Local SQL
+migrations applied and exercised on disposable databases. Hosted CI and normal production
+Prisma migration deployment remain unverified. Successful optimized build != production auth.
+
+Historical account-choice-only increment was 15b8203. Its placeholder forms are superseded
+by this identity increment; choosing a buyer/seller UI option still grants no authority.
 
 ## Implemented first increment
 
@@ -54,7 +69,7 @@ suite evidence below is from that increment, not a newly rerun full 32-case brow
   environment flags. Seller/buyer/saved and filtered searches stay noindex. See
   [discoverability](discoverability.md) for operational review and scale limits.
 
-## Validation evidence (latest second-increment run)
+## Historical glass-increment validation evidence
 
 - Clean locked install with npm 11; schema WASM validation and Prisma client generation passed.
 - Formatting, ESLint (zero warnings), strict typecheck and optimized production build passed.
@@ -93,7 +108,7 @@ Source maps/stack detail are withheld by the conservative telemetry policy pendi
 
 ## Still not implemented / launch blockers
 
-Independent buyer/seller/staff authentication and MFA/RBAC; seller application/admin operations;
+Production email/auth release and security sign-off; staff management/last-owner recovery; seller application/admin operations;
 reviewed immutable listing editor/version workflows; private uploads/scanner/delivery; shopping
 cart/orders/verified payments; immutable finance/commission/refund/payout/referral engines;
 verified reviews/messages/support; editorial CMS/newsletter; browser offline cache; Sentry
@@ -102,7 +117,9 @@ regional performance/security sign-off. **Not ready for commercial launch.**
 
 ## Next increment
 
-Implement and prove separate buyer/seller/staff authentication realms, email verification,
-recovery, session revocation and server authorization with negative integration tests. Add
-staff bootstrap/grants, then seller applications and catalog write/moderation flows. Resolve
-D01–D06 before live payment/storage/payout/referral integration; do not infer business choices.
+Implement audited staff administration/current-grant mutations with last-active-Super-Admin
+protection and controlled invitations/recovery, then seller applications/approval and explicit
+store ownership. Add a vetted external mail transport with retry/retention/security evidence
+before enabling production authentication. Resolve D01–D06 before payment/storage/payout/
+referral integration; do not infer commercial choices. Cloud product management and buyer
+commerce remain unimplemented; account-shell pages are not completed business dashboards.

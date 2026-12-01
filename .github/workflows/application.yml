@@ -48,6 +48,11 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run db:migrate
       - run: npm run db:seed:preview
+      - name: Configure isolated development authentication
+        run: |
+          node -e 'console.log("AUTH_SECRET=" + require("node:crypto").randomBytes(48).toString("hex"))' >> "$GITHUB_ENV"
+          echo "AUTH_EMAIL_MODE=local" >> "$GITHUB_ENV"
+          echo "AUTH_BASE_URL=http://localhost:3000" >> "$GITHUB_ENV"
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e

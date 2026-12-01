@@ -1,3 +1,5 @@
+import { AuthForm } from "./auth/auth-form";
+import { identityEnabled } from "@/modules/identity/page-access";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -12,7 +14,7 @@ type AccountEntryProps = {
   accountType?: "buyer" | "seller";
 };
 
-/** Navigation only: choosing an account type never creates a session or grants a role. */
+/** Account navigation never grants a role; server endpoints authenticate each realm separately. */
 export function AccountEntry({ mode, accountType }: AccountEntryProps) {
   const signingUp = mode === "signup";
   const otherMode = signingUp ? "login" : "signup";
@@ -103,37 +105,15 @@ export function AccountEntry({ mode, accountType }: AccountEntryProps) {
           ))}
         </nav>
         {accountType ? (
-          <div className="account-availability" role="status">
-            <ShieldCheck size={21} aria-hidden="true" />
-            <div>
-              <h3>
-                {accountType === "buyer" ? "Buyer" : "Seller"}{" "}
-                {signingUp ? "sign-up" : "login"} is not open yet.
-              </h3>
-              <p>
-                Your account type is selected. Secure authentication is still
-                being built, so this preview does not collect passwords or
-                create accounts.
-              </p>
-              <Link
-                className="text-link"
-                href={
-                  accountType === "buyer"
-                    ? "/marketplace"
-                    : "/seller/products/new"
-                }
-              >
-                {accountType === "buyer"
-                  ? "Explore digital products"
-                  : "Prepare a local product draft"}{" "}
-                <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
+          <AuthForm
+            realm={accountType}
+            mode={mode}
+            enabled={identityEnabled()}
+          />
         ) : (
           <p className="account-preview-note">
-            Development preview: login and registration are not active yet. No
-            credentials are collected.
+            Choose a buyer or seller account. Each has separate credentials and
+            sessions.
           </p>
         )}
         <p className="account-switch-note">

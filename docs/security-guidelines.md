@@ -2,8 +2,12 @@
 
 Status: required controls, **not a completed security assessment**. First increment is
 read-only public catalog: validated bounded queries, safe DTOs, publication/seller visibility,
-production concept exclusion and headers are coded/tested. No authentication, protected
-write operation, cloud delivery or finance flow exists yet; controls below are not all implemented.
+production concept exclusion and headers are coded/tested. Separate development identity,
+verification/recovery, DB session revocation, staff MFA/current-grant gates, bounded input,
+exact Origin checks, database-backed atomic admission limits and append-only identity audit
+are now implemented/tested. Cloud delivery, finance and operational management remain absent.
+Production auth fails closed pending an approved real email adapter; this is not a completed
+security review. See [identity development](identity-development.md) for controls and limits.
 
 Trust boundaries: browser/application, buyer/seller/staff realms, seller A/B, provider webhook,
 quarantine/master, application/external worker. Main threats: credential abuse, IDOR/BOLA,

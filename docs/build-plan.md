@@ -4,6 +4,14 @@ Status: proposed. Two-week sprints; team capacity/start date/estimates unknown. 
 sprints are a dependency sequence, **not a guaranteed 24-week launch promise**.
 Product owner approves scope; engineering estimates; name finance/legal/operations owners.
 
+## Latest delivered dependency slice
+
+After discovery/UI, implemented the development identity foundation: separate realm stores,
+verified registration/recovery, revocable sessions, staff MFA/current grants and first-owner
+bootstrap. Next comes audited staff administration and seller approval/ownership. Production
+mail integration and security review remain launch gates; identity screens are not complete
+admin/seller/buyer business backends. See [identity setup](identity-development.md).
+
 ## Review gates
 
 G0 owner planning approval: the owner authorized incremental frontend/backend work.

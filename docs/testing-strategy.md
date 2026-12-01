@@ -1,19 +1,15 @@
 # Testing strategy
 
-Status: 39 unit, 14 real PostgreSQL/API integration and 28 desktop/mobile E2E cases
-passed for the latest glass/discovery/local-draft increment (81 total). Formatting/lint/typecheck/build and audit also passed.
-Full financial/auth/storage suites below remain planned, not claimed covered.
-Integration tests explicitly skip without a suitable local DB; recorded run had no skips.
-See [progress](progress-tracker.md) for scope and environment limitations.
-
-## Account-entry follow-up
-
-Four new desktop/mobile cases verify buyer/seller links in login and sign-up, selected
-state after reload, keeping account type when switching modes, no credential inputs,
-private noindex metadata, viewport fit and light/dark axe samples. These four plus the
-16 catalog regression cases passed on the account-entry production build. The full
-32-case E2E suite is authored; the 12 glass-workspace cases were last verified in the
-preceding increment. Unit/integration suite remains 53 passing cases for this update.
+Status: **43 unit, 25 real PostgreSQL integration and 36 desktop/mobile E2E cases passed
+(104 total)** in the latest identity increment. Formatting/lint/typecheck/schema/build and
+audit checks passed. The full optimized-build browser run includes account choices and
+light/dark axe samples, actual buyer verification/login/logout, realm API isolation, staff
+TOTP enrollment/subsequent challenge and all previous marketplace/local-draft regressions.
+Tests use explicitly isolated local integration databases; no integration skips in this run.
+Browser tests create/delete local test identities, retaining append-only opaque audit actors.
+No passwords, mail links or MFA keys are logged or committed. Production mail/security/
+financial/cloud-storage suites below remain planned, not claimed covered. See
+[progress](progress-tracker.md) and [identity setup](identity-development.md).
 
 ## Current additional regression coverage
 

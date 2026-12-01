@@ -12,6 +12,14 @@ validate compatibility when installing. Cover browser, server, edge if used, and
 workers. Separate approved development/staging/production projects or environment/access
 boundaries; previews use sanitized staging data, never production secrets.
 
+## Identity privacy boundary
+
+Authentication handlers never log passwords, mail links, cookie tokens, MFA setup keys or
+recovery codes. The Better Auth logger is disabled; external telemetry is off. Operational
+identity events use a separate append-only DB audit with realm/opaque actor/event/time only.
+Mail files remain ignored private local development artifacts, not Sentry context. Existing
+conservative Sentry scrubbing remains unchanged; real ingestion/alerts still need validation.
+
 ## Variable inventory — names only
 
 `NEXT_PUBLIC_SENTRY_DSN` public ingestion identifier (not administration credential),

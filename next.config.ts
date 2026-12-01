@@ -7,10 +7,18 @@ const config: NextConfig = {
   async headers() {
     return [
       {
+        source: "/:realm(buyer|seller|staff)/:path*",
+        headers: [
+          { key: "Cache-Control", value: "no-store, private" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+
+      {
         source: "/(.*)",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Referrer-Policy", value: "no-referrer" },
           ...(process.env.VERCEL_ENV === "production"
             ? [{ key: "X-Frame-Options", value: "DENY" }]
             : []),

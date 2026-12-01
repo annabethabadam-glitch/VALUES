@@ -14,6 +14,14 @@ PR04/PR17 private cloud upload, ownership, malware scanning or reviewed publicat
 remain gated by authentication, approved storage and server-authorized workflows.
 SEO means technical readiness and original helpful content, never ranking/citation promises.
 
+## Identity delivery status
+
+PR01 is partially delivered: separate realm credentials/cookies/tables, verified email,
+password recovery/revocation and mandatory staff second-factor/current-role checks are coded
+and tested in development. Local mail output is not external delivery. PR15 operational staff
+management/grants and PR02 seller application approval remain incomplete. No login grants
+access to an existing concept store, files or other realm. Production auth stays disabled.
+
 ## Personas
 
 Buyer: discover compatible licensed resources, purchase safely, re-download, review and refer.

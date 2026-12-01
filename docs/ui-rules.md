@@ -65,6 +65,17 @@ Catalog 2/3/4 columns where room permits, single column at narrow/zoomed widths.
 Control radius 6px, previews 8px, panels 10px; pills only tags/status. Borders/space lead,
 shadow only on elevated menus/dialogs. Motion 120–180ms, reduced-motion respected.
 
+## Development identity forms
+
+Realm choices remain visible on login/signup; selected realm follows navigation. Forms use
+persistent labels, native password-manager attributes and 12–128-character password guidance.
+Registration/recovery responses are eligibility-neutral; unavailable mail/configuration fails
+explicitly. Passwords/tokens never persist in browser preferences. Staff uses a separate entry,
+no public signup, manual authenticator enrollment with transient recovery codes, then a
+challenge on subsequent sign-in. Protected account pages explain unimplemented commerce.
+Light/dark and noindex/no-store apply to all private/account routes. Embedded preview cookie
+restrictions may require opening the preview in a separate browser tab.
+
 ## Component and interaction contracts
 
 - Buttons: navy/white primary, outline secondary, text tertiary, labeled destructive;

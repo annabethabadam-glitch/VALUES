@@ -515,7 +515,7 @@ export function CreatorWorkspace({
             </li>
             <li className="upcoming">
               <LockKeyhole size={15} />
-              Seller sign-in · upcoming
+              Seller applications · upcoming
             </li>
             <li className="upcoming">
               <LockKeyhole size={15} />

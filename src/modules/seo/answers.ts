@@ -12,7 +12,7 @@ export const marketplaceAnswers = [
   {
     question: "Can I upload my own digital products?",
     answer:
-      "You can prepare a product draft, choose a category, and attach design previews and product files in the creator workspace. Drafts are saved in IndexedDB on this device only. Cloud uploads and publication require approved seller authentication and private storage, which are not active yet.",
+      "You can prepare a product draft, choose a category, and attach design previews and product files in the creator workspace. Drafts are saved in IndexedDB on this device only. Seller sign-in is available in the development authentication environment, but it does not approve an application. Cloud uploads, scanning and publication are not active yet.",
   },
   {
     question: "Can I buy or download products right now?",

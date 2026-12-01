@@ -38,18 +38,21 @@ export default function About() {
         downloadable assets, purchase transactions or verified customer reviews.
       </p>
       <p>
-        Authentication, onboarding, moderation operations, file delivery,
-        payments, seller finance, referrals and support messaging remain future
+        Seller approval, moderation operations, private file delivery, payments,
+        seller finance, referrals and support messaging remain future
         increments. We will not accept payments until the required security,
         provider and legal checks are complete.
       </p>
       <h2 id="privacy">Privacy in this preview.</h2>
       <p>
-        There is no account registration or marketing signup in this build. If
-        you save a concept listing, a small list of public resource identifiers
-        is kept in your browser storage. No password, payment information or
-        private token is stored there. You can remove individual saves or clear
-        browser site data at any time.
+        Development buyer/seller registration and separate staff authentication
+        are now available when configured. Verification and recovery emails are
+        prepared in a private local folder for operator delivery; no external
+        mail service is connected. There is no marketing signup. If you save a
+        concept listing, a small list of public resource identifiers is kept in
+        your browser storage. No password, payment information or private token
+        is stored there. You can remove individual saves or clear browser site
+        data at any time.
       </p>
       <p>
         Optional Sentry error reporting is coded but disabled without configured

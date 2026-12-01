@@ -1,9 +1,11 @@
 generator client {
   provider = "prisma-client-js"
 }
+
 datasource db {
   provider = "postgresql"
 }
+
 enum SellerStatus {
   PENDING
   UNDER_REVIEW
@@ -13,6 +15,7 @@ enum SellerStatus {
   SUSPENDED
   DEACTIVATED
 }
+
 enum ProductStatus {
   DRAFT
   SUBMITTED
@@ -23,6 +26,7 @@ enum ProductStatus {
   SUSPENDED
   ARCHIVED
 }
+
 model SellerAccount {
   id        String       @id @default(uuid()) @db.Uuid
   email     String       @unique
@@ -30,6 +34,7 @@ model SellerAccount {
   createdAt DateTime     @default(now())
   store     Store?
 }
+
 model Store {
   id          String        @id @default(uuid()) @db.Uuid
   sellerId    String        @unique @db.Uuid
@@ -41,6 +46,7 @@ model Store {
   products    Product[]
   createdAt   DateTime      @default(now())
 }
+
 model Category {
   id          String    @id @default(uuid()) @db.Uuid
   slug        String    @unique
@@ -51,6 +57,7 @@ model Category {
   active      Boolean   @default(true)
   products    Product[]
 }
+
 model Product {
   id            String        @id @default(uuid()) @db.Uuid
   slug          String        @unique
@@ -74,7 +81,224 @@ model Product {
   isPreview     Boolean       @default(false)
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
+
   @@index([status, isPreview, createdAt, id])
   @@index([categoryId, status, priceMinor])
   @@index([storeId, status])
+}
+
+model BuyerIdentity {
+  id            String            @id @default(uuid())
+  name          String
+  email         String            @unique
+  emailVerified Boolean           @default(false)
+  image         String?
+  active        Boolean           @default(true)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  sessions      BuyerSession[]
+  accounts      BuyerCredential[]
+}
+
+model BuyerSession {
+  id        String        @id @default(uuid())
+  token     String        @unique
+  userId    String
+  user      BuyerIdentity @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  expiresAt DateTime
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  ipAddress String?
+  userAgent String?
+
+  @@index([userId])
+}
+
+model BuyerCredential {
+  id                    String        @id @default(uuid())
+  accountId             String
+  providerId            String
+  userId                String
+  user                  BuyerIdentity @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  password              String?
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model BuyerVerification {
+  id         String   @id @default(uuid())
+  identifier String   @unique
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model SellerIdentity {
+  id            String             @id @default(uuid())
+  name          String
+  email         String             @unique
+  emailVerified Boolean            @default(false)
+  image         String?
+  active        Boolean            @default(true)
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+  sessions      SellerSession[]
+  accounts      SellerCredential[]
+}
+
+model SellerSession {
+  id        String         @id @default(uuid())
+  token     String         @unique
+  userId    String
+  user      SellerIdentity @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  expiresAt DateTime
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  ipAddress String?
+  userAgent String?
+
+  @@index([userId])
+}
+
+model SellerCredential {
+  id                    String         @id @default(uuid())
+  accountId             String
+  providerId            String
+  userId                String
+  user                  SellerIdentity @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  password              String?
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  createdAt             DateTime       @default(now())
+  updatedAt             DateTime       @updatedAt
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model SellerVerification {
+  id         String   @id @default(uuid())
+  identifier String   @unique
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model StaffIdentity {
+  id               String            @id @default(uuid())
+  name             String
+  email            String            @unique
+  emailVerified    Boolean           @default(false)
+  image            String?
+  active           Boolean           @default(true)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  sessions         StaffSession[]
+  accounts         StaffCredential[]
+  role             StaffRole         @default(ADMIN)
+  grants           String[]          @default([])
+  twoFactorEnabled Boolean           @default(false)
+  twoFactors       StaffTwoFactor[]
+}
+
+model StaffSession {
+  id            String        @id @default(uuid())
+  token         String        @unique
+  userId        String
+  user          StaffIdentity @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  expiresAt     DateTime
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  ipAddress     String?
+  userAgent     String?
+  mfaVerifiedAt DateTime?
+  lastActiveAt  DateTime      @default(now())
+
+  @@index([userId])
+}
+
+model StaffCredential {
+  id                    String        @id @default(uuid())
+  accountId             String
+  providerId            String
+  userId                String
+  user                  StaffIdentity @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  password              String?
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model StaffVerification {
+  id         String   @id @default(uuid())
+  identifier String   @unique
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+enum StaffRole {
+  ADMIN
+  SUPER_ADMIN
+}
+
+model StaffTwoFactor {
+  id                      String        @id @default(uuid())
+  userId                  String
+  user                    StaffIdentity @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  secret                  String
+  backupCodes             String
+  verified                Boolean       @default(true)
+  failedVerificationCount Int           @default(0)
+  lockedUntil             DateTime?
+
+  @@index([userId])
+  @@index([secret])
+}
+
+model AuthEmailTicket {
+  digest     String    @id
+  realm      String
+  expiresAt  DateTime
+  consumedAt DateTime?
+}
+
+model AuthThrottle {
+  key       String   @id
+  count     Int
+  expiresAt DateTime
+}
+
+model IdentityAudit {
+  id        String   @id @default(uuid())
+  realm     String
+  actorId   String
+  event     String
+  createdAt DateTime @default(now())
+
+  @@index([actorId, createdAt])
 }

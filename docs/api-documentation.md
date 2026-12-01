@@ -1,7 +1,10 @@
 # API documentation — proposed contracts
 
 **Implemented:** GET `/api/v1/products`, `/api/v1/categories`, `/api/v1/health`.
-All write/auth/payment/download endpoints in the proposed table remain unimplemented.
+Development identity endpoints under `/api/auth/{buyer|seller|staff}` and protected
+`GET /api/private/{buyer|seller|staff}/me` now exist. The proposed `/api/v1` auth/commerce
+contracts below are future contracts, not aliases. No payment/download/operational-management
+writes are implemented. See [identity routes and setup](identity-development.md).
 Server Actions must call the same services/policies.
 
 Current product query: `q`, `category`, `sort` (curated/newest/price-asc/price-desc), `format`,

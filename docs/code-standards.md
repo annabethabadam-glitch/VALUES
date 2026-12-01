@@ -3,6 +3,16 @@
 Status: application toolchain installed for authorized first increment. Current code and
 checks supersede initial future-tense folder notes below. See [progress](progress-tracker.md).
 
+## Identity implementation boundary
+
+`modules/identity` owns validated realm policy, separate vetted Better Auth adapters,
+server-only delivery/repository/authorization and the only allowed public HTTP wrapper.
+Never export a raw catch-all auth handler that bypasses exact Origin, body-size, endpoint
+allowlist, atomic DB admission or no-store/token-projection rules. Protected route handlers,
+server components/actions and future workers must invoke authorization at the service boundary.
+Account-type UI selection is never authority. Staff permissions require current DB status,
+a per-session MFA proof and known assigned grants. No credential fixtures outside tests.
+
 ## Established directory structure
 
 ```text

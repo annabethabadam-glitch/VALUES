@@ -1911,3 +1911,132 @@ a:hover {
     font-size: 13px;
   }
 }
+
+/* Account forms retain native password-manager support and the device colour scheme. */
+.identity-access {
+  margin-top: 22px;
+}
+.identity-development {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--text-soft);
+  border: 1px solid var(--glass-border);
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--glass-subtle);
+}
+.identity-form {
+  margin-top: 24px;
+}
+.identity-form fieldset {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  display: grid;
+  gap: 19px;
+}
+.identity-form legend {
+  font: 500 18px var(--heading);
+  color: var(--text);
+  margin-bottom: 22px;
+}
+.identity-form label {
+  display: grid;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--text);
+}
+.identity-form input {
+  width: 100%;
+  border: 1px solid var(--control);
+  background: var(--field);
+  border-radius: 9px;
+  padding: 12px 14px;
+  font-size: 16px;
+  color: var(--text);
+  min-width: 0;
+}
+.identity-form label > span {
+  font-size: 11px;
+  color: var(--text-soft);
+  line-height: 1.7;
+}
+.identity-form .button {
+  justify-self: start;
+}
+.identity-text-button {
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 12px 0;
+  cursor: pointer;
+  text-align: left;
+}
+.identity-text-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.identity-help {
+  font-size: 12px;
+  color: var(--text-soft);
+  line-height: 1.9;
+  margin-block: 18px;
+}
+.identity-help span {
+  display: block;
+}
+.identity-form fieldset:disabled {
+  opacity: 0.65;
+}
+.account-panel > p {
+  line-height: 1.9;
+  color: var(--text-soft);
+  font-size: 13px;
+  margin-block: 16px;
+}
+.account-panel > h3 {
+  margin-top: 24px;
+  color: var(--text);
+  font-size: 16px;
+}
+.mfa-material {
+  background: var(--field);
+  border: 1px solid var(--control);
+  border-radius: 12px;
+  margin-top: 20px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.mfa-material p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--text-soft);
+  margin-block: 16px;
+}
+.mfa-material ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  font-size: 13px;
+  list-style: none;
+  padding: 0;
+}
+.mfa-material h2,
+.mfa-material h3 {
+  font-size: 18px;
+  color: var(--text);
+  margin-top: 12px;
+}
+.mfa-material code {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.identity-form #password-label {
+  font-size: 13px;
+  color: var(--text);
+}

@@ -2,12 +2,29 @@
 
 Status: target relational design. The first catalog subset now has an executable Prisma
 schema and SQL migration in the repository; the remaining model below is proposed, not
-implemented. Current subset: SellerAccount, Store, Category, Product. No authentication
-credentials or finance tables exist yet. See [progress](progress-tracker.md). PostgreSQL + Prisma.
+implemented. Catalog subset: SellerAccount, Store, Category, Product. Identity migration adds
+BuyerIdentity/BuyerSession/BuyerCredential/BuyerVerification, equivalent separate Seller and
+Staff tables, StaffTwoFactor, AuthEmailTicket, AuthThrottle and append-only IdentityAudit.
+These identities are not auto-linked to catalog SellerAccount profiles/stores by email.
+Finance tables do not exist yet. See [progress](progress-tracker.md). PostgreSQL + Prisma.
 UUID primary keys unless composite keys stated; mutable rows have UTC `created_at`,
 `updated_at`, and revision where optimistic concurrency applies. Append-only records
 have creation time only. Money: bigint minor units and ISO currency, serialized as strings
 in APIs. Soft-delete catalog/accounts where lawful, never financial history.
+
+## Implemented identity schema
+
+Better Auth adapter IDs are UUID-generated strings (TEXT, not PostgreSQL uuid columns),
+with separate per-realm unique emails and credential/session/verification lookup tables.
+Session tokens are opaque, signed in host-only HttpOnly cookies and stored by the vetted
+adapter; they are **not claimed hashed at rest**. Adapter reset/challenge identifiers are
+hashed; our verification tickets store SHA-256 digests and atomically consume by realm/expiry.
+TOTP secrets/recovery codes are library-encrypted with a realm-derived signing/encryption key.
+StaffIdentity has active/role/grants/twoFactorEnabled; StaffSession has server-only MFA proof
+and lastActiveAt to avoid upgrading pre-enrollment sessions. IdentityAudit denies row
+UPDATE/DELETE through a PostgreSQL trigger (not protection against database superusers).
+No public staff creation/grant mutation/deletion API is exposed. The later table catalogue
+is a target model, not an assertion that its proposed fields/tables already exist.
 
 ## Core relationships
 
