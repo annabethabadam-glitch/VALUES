@@ -1,0 +1,30 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+.vercel/
+
+# Dependencies / generated output
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+__pycache__/
+*.pyc
+.venv/
+*.tsbuildinfo
+*.log
+.DS_Store
+
+# Private uploads, exports and local data never belong in Git
+/uploads/
+/private-files/
+/backups/
+/exports/
