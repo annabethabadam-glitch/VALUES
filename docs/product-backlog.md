@@ -9,8 +9,11 @@ drafts. V-040 remains incomplete: local attachment is not authenticated cloud up
 V-092 remains partial: no legal/CMS/production indexing approval or ranking evidence.
 Identity increment partially addresses V-003/V-010/V-011/V-012: local verification/recovery,
 revocable realm sessions, mandatory staff MFA and current grants, plus controlled first-owner
-bootstrap. Production mail, legal agreement capture, staff management and seller applications
-remain open. No commercial story is marked complete from these protected account shells.
+bootstrap. V-020 controlled local staff management now includes invitations, recent-MFA
+authority edits, immediate revocation/audit and concurrent last-owner protection; V-021
+includes Super Admin-only management denial even for injected Admin delegation grants.
+See [staff evidence and limitations](staff-management.md). Production mail/recovery,
+independent security review, legal agreement capture and seller applications remain open. No commercial story is marked complete from these protected account shells.
 P0 foundation/integrity; P1 required commercial scope,
 not permission to omit at launch. Refine stories before coding; full criteria in the PRD.
 

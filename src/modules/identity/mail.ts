@@ -14,7 +14,7 @@ export async function deliverIdentityMail(
   url: string,
   env: IdentityEnvironment,
 ) {
-  const config = identityConfig(env);
+  identityConfig(env);
   if (kind === "verify") {
     const token = new URL(url).searchParams.get("token");
     if (!token) throw new Error("VERIFICATION_UNAVAILABLE");
@@ -28,6 +28,17 @@ export async function deliverIdentityMail(
       update: {},
     });
   }
+  await deliverLocalMail(realm, kind, email, url, env);
+}
+/** Private development artifacts only. Never use this inside a production email transport. */
+export async function deliverLocalMail(
+  realm: Realm,
+  kind: "verify" | "reset" | "staff-invitation",
+  email: string,
+  url: string,
+  env: IdentityEnvironment,
+) {
+  const config = identityConfig(env);
   await mkdir(config.mailDir, { recursive: true, mode: 0o700 });
   await writeFile(
     `${config.mailDir}/${randomUUID()}.json`,

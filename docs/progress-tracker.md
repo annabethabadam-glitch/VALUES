@@ -5,7 +5,44 @@ Baseline `21ead39a1c3d453f5180188857b610b591bee64a`.
 The owner authorized incremental frontend/backend implementation after the planning review.
 That does not select any unresolved commercial/provider policy.
 
-## Latest increment: separate development identity foundation
+## Latest increment: controlled staff management (V-020/V-021)
+
+- Super Admin-only `/staff/team`: bounded directory, operational grants and role/activation
+  editor, recent-MFA verification, private invitations/cancellation and latest management audit.
+- Every mutation requires actual current Super Admin authority and MFA verified within five
+  minutes; transaction rereads the current account/session proof. Admin cannot delegate
+  staff/security permissions, even with an injected legacy grant array.
+- Shared PostgreSQL transaction lock protects the last active, verified, MFA-enrolled owner
+  from concurrent removal. Unenrolled/pending replacements do not count. Revisions reject
+  stale edits. Authority changes revoke every target session immediately and invalidate
+  pending invitations issued by a deactivated/demoted owner; audit commits atomically.
+- 72-hour, single-use, digest-only invitations bind the exact email/role/grants. Recipients
+  choose their own password and must log in/enroll MFA; no existing account is overwritten,
+  no session or default credentials are issued on acceptance. Local operator mail only.
+- Responsive device-following glass UI, confirmed mutations/reasons, safe errors and private
+  noindex/no-store/no-referrer routes. No seller review or finance authority is implemented
+  by assigning an operational permission name.
+- **Still development only:** no external email, production/Vercel auth remains closed,
+  no actual privileged account provisioned and no deployment performed. Filesystem mail
+  is not a durable outbox. Managed production bootstrap/recovery, retention/least-privilege
+  policies and independent security review remain gates. See [staff workflow](staff-management.md).
+
+Latest validation (2026-12-01): **49 unit + 40 real PostgreSQL integration = 89 Vitest cases**,
+no skips; **38/38 Playwright desktop/mobile cases passed** against a cold optimized build.
+**127 total automated cases passed.** New cases exercise role/MFA denial, recent-factor
+step-up, concurrent cross-owner removal, accept/cancel and double-accept races, stale edits,
+session invalidation/reactivation, invitation expiry/replay/issuer revocation, mail-failure
+rollback, bounded safe projections, HTTP origins/payloads/admission and production fail-closed.
+Browser journeys cover owner/recipient contexts, last-owner denial, invitation acceptance/MFA,
+Admin denial, grant change/revocation/cancellation/audit and light/dark axe/viewport samples.
+
+The first full browser attempt exposed a category-link navigation wait/selector race and
+an undefined screenshot test fixture. Both test issues were corrected; the complete rerun
+passed 38/38 with no automatic retries. No failing test was skipped. Formatting, ESLint,
+strict typecheck, schema validation/client generation, cold build, docs/whitespace checks
+and dependency audit passed. Hosted CI/normal production Prisma deploy remain unverified.
+
+## Previous increment: separate development identity foundation
 
 - Better Auth 1.7.29, separate buyer/seller/staff table sets, derived secrets and cookie names.
   Same-email registration does not link realms, grant roles, approve sellers or attach stores.
@@ -24,7 +61,7 @@ That does not select any unresolved commercial/provider policy.
   Setup, bootstrap, rate-limit tradeoffs and remaining release gates are documented in
   [identity development](identity-development.md).
 
-Latest validation (2026-12-01): **43 unit + 25 real PostgreSQL integration = 68 Vitest cases**,
+Historical identity validation (2026-12-01): **43 unit + 25 real PostgreSQL integration = 68 Vitest cases**,
 no skips; **36/36 Playwright desktop/mobile cases passed** against a cold optimized build,
 including account choices/light-dark axe samples, actual verification/login/logout, realm
 isolation and staff MFA enrollment/subsequent challenge. **104 cases total passed.**
@@ -108,7 +145,7 @@ Source maps/stack detail are withheld by the conservative telemetry policy pendi
 
 ## Still not implemented / launch blockers
 
-Production email/auth release and security sign-off; staff management/last-owner recovery; seller application/admin operations;
+Production email/auth release and security sign-off; production staff bootstrap/key/last-owner recovery; seller application/admin operations;
 reviewed immutable listing editor/version workflows; private uploads/scanner/delivery; shopping
 cart/orders/verified payments; immutable finance/commission/refund/payout/referral engines;
 verified reviews/messages/support; editorial CMS/newsletter; browser offline cache; Sentry
@@ -117,9 +154,8 @@ regional performance/security sign-off. **Not ready for commercial launch.**
 
 ## Next increment
 
-Implement audited staff administration/current-grant mutations with last-active-Super-Admin
-protection and controlled invitations/recovery, then seller applications/approval and explicit
-store ownership. Add a vetted external mail transport with retry/retention/security evidence
+Implement seller applications/approval and explicit store ownership. Keep seller identity
+separate from catalog SellerAccount until an explicit approved lifecycle transition. Add a vetted external mail transport with retry/retention/security evidence
 before enabling production authentication. Resolve D01–D06 before payment/storage/payout/
 referral integration; do not infer commercial choices. Cloud product management and buyer
 commerce remain unimplemented; account-shell pages are not completed business dashboards.

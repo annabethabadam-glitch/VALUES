@@ -38,6 +38,7 @@ export async function requireIdentity(
       role: realm,
       grants: [] as string[],
       mfaReady: false,
+      sessionId: session.session.id,
     };
   }
   const staff = await db.staffIdentity.findUniqueOrThrow({
@@ -72,5 +73,6 @@ export async function requireIdentity(
     role: staff.role,
     grants: staff.grants,
     mfaReady: staff.twoFactorEnabled && !!proof?.mfaVerifiedAt,
+    sessionId: session.session.id,
   };
 }

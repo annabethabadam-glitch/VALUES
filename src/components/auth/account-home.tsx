@@ -50,6 +50,11 @@ export async function AccountHome({ realm }: { realm: Realm }) {
               Your session has completed two-factor verification. Permissions
               are checked on the server, not granted by a page or menu choice.
             </p>
+            {user.role === "SUPER_ADMIN" && (
+              <Link className="button button-primary" href="/staff/team">
+                Manage staff & permissions
+              </Link>
+            )}
             <h3>Assigned permissions</h3>
             <p>
               {user.role === "SUPER_ADMIN"
@@ -59,8 +64,8 @@ export async function AccountHome({ realm }: { realm: Realm }) {
                   : "No operational permissions assigned."}
             </p>
             <p>
-              Staff management, seller review, moderation and financial
-              operations are not implemented in this increment.
+              Seller review, product moderation and financial operations are not
+              implemented in this increment.
             </p>
           </>
         ) : realm === "seller" ? (

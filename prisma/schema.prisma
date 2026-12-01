@@ -200,6 +200,7 @@ model SellerVerification {
 }
 
 model StaffIdentity {
+  invitations      StaffInvitation[]
   id               String            @id @default(uuid())
   name             String
   email            String            @unique
@@ -210,6 +211,7 @@ model StaffIdentity {
   updatedAt        DateTime          @updatedAt
   sessions         StaffSession[]
   accounts         StaffCredential[]
+  revision         Int               @default(0)
   role             StaffRole         @default(ADMIN)
   grants           String[]          @default([])
   twoFactorEnabled Boolean           @default(false)
@@ -294,6 +296,9 @@ model AuthThrottle {
 }
 
 model IdentityAudit {
+  targetId  String?
+  reason    String?
+  changes   Json?
   id        String   @id @default(uuid())
   realm     String
   actorId   String
@@ -301,4 +306,22 @@ model IdentityAudit {
   createdAt DateTime @default(now())
 
   @@index([actorId, createdAt])
+}
+
+model StaffInvitation {
+  id          String        @id @default(uuid())
+  digest      String        @unique
+  email       String
+  role        StaffRole     @default(ADMIN)
+  grants      String[]      @default([])
+  invitedBy   String
+  inviter     StaffIdentity @relation(fields: [invitedBy], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  revision    Int           @default(0)
+  createdAt   DateTime      @default(now())
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  cancelledAt DateTime?
+
+  @@index([createdAt, id])
+  @@index([invitedBy])
 }

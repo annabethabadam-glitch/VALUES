@@ -2,7 +2,10 @@
 
 Status: first catalog increment implemented; remaining architecture is the target design. Decisions: [overview](project-overview.md).
 
-Implemented: Next.js/React/TypeScript/Tailwind/Radix UI, Prisma 7 PostgreSQL adapter, catalog services and read-only APIs, public pages and local saved preferences. Sentry hooks coded but external delivery unverified. Technical SEO/JSON-LD, native device themes and local-only creator drafts (validated browser IndexedDB blobs) are implemented. Better Auth separate buyer/seller/staff instances, local email verification/recovery, revocable DB sessions and staff MFA/RBAC guards are implemented as a development foundation. Production mail/auth delivery, finance/private cloud storage/jobs remain unavailable. See [progress](progress-tracker.md).
+Implemented: Next.js/React/TypeScript/Tailwind/Radix UI, Prisma 7 PostgreSQL adapter, catalog services and read-only APIs, public pages and local saved preferences. Sentry hooks coded but external delivery unverified. Technical SEO/JSON-LD, native device themes and local-only creator drafts (validated browser IndexedDB blobs) are implemented. Better Auth separate buyer/seller/staff instances, local email verification/recovery, revocable DB sessions and staff MFA/RBAC guards are implemented as a development foundation. A separate staff application module implements controlled
+Super Admin invitations, current transactional authority, recent MFA, revision conflicts,
+serialized owner protection, session revocation and audit. Local filesystem invitation mail
+is not a production outbox (see [staff module](staff-management.md)). Production mail/auth delivery, finance/private cloud storage/jobs remain unavailable. See [progress](progress-tracker.md).
 
 ## Stack and tradeoffs
 

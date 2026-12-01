@@ -23,8 +23,23 @@ TOTP secrets/recovery codes are library-encrypted with a realm-derived signing/e
 StaffIdentity has active/role/grants/twoFactorEnabled; StaffSession has server-only MFA proof
 and lastActiveAt to avoid upgrading pre-enrollment sessions. IdentityAudit denies row
 UPDATE/DELETE through a PostgreSQL trigger (not protection against database superusers).
-No public staff creation/grant mutation/deletion API is exposed. The later table catalogue
+There is no public signup or staff deletion API. Super Admin-only invitation and authority
+mutation services now exist; see [staff management](staff-management.md). The later table catalogue
 is a target model, not an assertion that its proposed fields/tables already exist.
+
+## Implemented staff management extension
+
+Migration `202612010003_staff_management` adds `StaffIdentity.revision` (nonnegative) and
+`StaffInvitation`: digest-only random bearer token, normalized exact email, role/grants,
+issuer Restrict FK, expiry/accept/cancel timestamps and optimistic revision. Constraints
+reject contradictory accepted/cancelled status and expiry before creation. A partial unique
+index limits each email to one unconsumed/uncancelled invitation, including expired ones
+until superseded. Inviter/created-time indexes support bounded management views.
+`IdentityAudit.targetId/reason/changes` add opaque target, reason and authority snapshots/
+counts; existing append-only trigger remains. Shared transaction advisory lock serializes
+last-owner checks, authority edits, invitation accepts/cancellations and session revocations.
+No database trigger is claimed to protect owner eligibility from privileged direct SQL.
+Normal identity/MFA/session writes do not take this management lock.
 
 ## Core relationships
 

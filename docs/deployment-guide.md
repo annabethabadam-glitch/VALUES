@@ -110,3 +110,14 @@ The optimized web build runs at port 3000, bound to 0.0.0.0, with PostgreSQL at 
 No Vercel deployment or cloud database has been provisioned. The CI workflow defines
 isolated PostgreSQL, locked install, quality checks, migrations, explicit preview seed and
 Playwright-managed web server; hosted execution remains unverified.
+
+## Staff management release gate
+
+Local staff authority and private invitation workflows are implemented, but this does not
+enable production or Vercel authentication. The local filesystem mail operation is not a
+transactional external email outbox and production bootstrap/key/last-owner recovery remain
+undefined. Do not expose staff test accounts or local invitation files through deployment
+artifacts. Apply the reviewed staff migration on an isolated staging DB and verify issuer
+FK/partial unique/lifecycle/audit constraints through the real production migration path
+before any release; the restricted sandbox used local SQL application only. See
+[staff workflow and limits](staff-management.md). No deployment was performed in this increment.

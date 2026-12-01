@@ -15,7 +15,7 @@ Goal: resolve architecture/commercial uncertainty and establish reproducible sec
 | S0-05 / V-003 Auth spike | Same-email independent credentials/sessions/reset/verification, staff MFA, revocation, preview-origin tests | Local Better Auth realm/session/reset/MFA spike implemented/tested; production mail/review pending |
 | S0-06 / V-004 Gateway/payout spike | Current provider docs/underwriting matrix; sandbox capture/refund/idempotency, actual payout eligibility evidence | Not started; D01/D02/D06 |
 | S0-07 / V-005 Storage/worker spike | Private denial, scoped multipart/resume/expiry, bounded scan/signing/restore and cost envelope | Not started; D05/infrastructure approval |
-| S0-08 / V-002 Scaffold/test toolchain | Supported Node/Next/Prisma/auth, lockfile, strict TS/lint/format, Vitest/Playwright/PostgreSQL baseline and CI | Scaffold/quality checks implemented; auth compatibility spike pending |
+| S0-08 / V-002 Scaffold/test toolchain | Supported Node/Next/Prisma/auth, lockfile, strict TS/lint/format, Vitest/Playwright/PostgreSQL baseline and CI | Scaffold/quality checks and local identity compatibility implemented; hosted CI pending |
 | S0-09 / V-002 Sentry | Staging scrubbed browser/server/worker events, private source maps/release and acknowledged alert | SDK/privacy hooks coded; external projects/events/alerts pending |
 | S0-10 / V-002 Vercel | Owner-selected project/team, isolated preview variables, real preview build/smoke; no automatic production | Not started; approval/scaffold |
 | S0-11 / V-001 UX review | Search/product/store/checkout/library/editor/moderation wireframes reviewed with representative users | Public UI implemented; user research/remaining workspace wireframes pending |
@@ -34,8 +34,12 @@ Verified development buyer/seller signup and login, one-use email links, recover
 staff-only provisioned login, mandatory TOTP/recovery codes, current-role/grant checks,
 per-session MFA assurance, 15-minute staff idle expiry and controlled stdin first-owner
 bootstrap. No default privileged users. Emails are local operator-delivered artifacts only.
-Next work: audited staff administration/last-owner protection, then seller applications and
-approved store ownership. See [setup](identity-development.md).
+Staff administration delivered next: local private invitations, recipient-owned passwords,
+Super Admin-only authority/status management, recent-MFA verification, immediate session
+revocation, revisions, atomic management audit and concurrent last-owner protection.
+Admin cannot delegate staff/security grants. See [staff workflow](staff-management.md).
+Next work: seller applications and approved store ownership; production mail/recovery/
+security acceptance remain open. See [setup](identity-development.md).
 
 ## Owner questions for review
 

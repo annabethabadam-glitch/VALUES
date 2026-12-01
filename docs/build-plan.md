@@ -8,7 +8,10 @@ Product owner approves scope; engineering estimates; name finance/legal/operatio
 
 After discovery/UI, implemented the development identity foundation: separate realm stores,
 verified registration/recovery, revocable sessions, staff MFA/current grants and first-owner
-bootstrap. Next comes audited staff administration and seller approval/ownership. Production
+bootstrap. Controlled staff administration is now also implemented locally: private invites,
+recent MFA, authority/status updates, immediate session revocation, audit, revisions and
+last-owner race protection. See [staff workflow](staff-management.md). Next comes seller
+applications and approved store ownership. Production
 mail integration and security review remain launch gates; identity screens are not complete
 admin/seller/buyer business backends. See [identity setup](identity-development.md).
 

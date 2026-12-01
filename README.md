@@ -2,7 +2,7 @@
 
 **Discover. Create. Exchange.** A digital-first multi-vendor marketplace in development.
 
-## Current increment: separate identity foundation, not a commercial launch
+## Current increment: controlled staff management, not a commercial launch
 
 - Responsive violet/teal glass marketplace; light/dark follows the device automatically.
 - Dedicated category landing pages, hero/header search and server search/filter/sort/pagination.
@@ -18,14 +18,18 @@
 secrets/cookies, verified registration, login, one-use email verification, password recovery,
 session revocation and protected account pages. Admin/Super Admin use the staff realm with
 mandatory TOTP or recovery-code verification and server-side current-grant checks.
+Super Admins can now invite staff, change role/permissions/activation and revoke sessions at
+`/staff/team`, with recent-MFA checks, atomic audit, revision conflicts and last-owner
+protection. Recipient-owned passwords and mandatory MFA replace shared/default credentials.
+See [staff workflow and limitations](docs/staff-management.md).
 
-**Development only:** the only mail adapter writes sensitive verification/recovery links to
+**Development only:** the only mail adapter writes sensitive verification/recovery/invitation links to
 an ignored local folder. No external email delivery is connected; production/Vercel auth
 fails closed. No default login accounts/passwords are created. The first local Super Admin
 is provisioned through controlled stdin bootstrap, then must enroll MFA. Read the
 [identity setup and limitations](docs/identity-development.md) before enabling it.
 
-**Still not implemented:** staff management, seller application/approval and moderation
+**Still not implemented:** seller application/approval and moderation
 workflows, cloud product files, carts/checkout/payments, purchased-download entitlements,
 ledger/payouts/referrals and messaging. Account screens are protected development shells,
 not completed operational dashboards. Browser-local draft preparation remains public and

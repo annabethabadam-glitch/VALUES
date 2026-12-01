@@ -20,7 +20,8 @@ No external email/provider resources or privileged default accounts have been pr
 - Signed opaque DB-backed, host-only HttpOnly SameSite=Lax cookies, Secure on HTTPS, no
   cookie session cache. Buyer/seller sessions expire after 24 hours; logout/revoke-all are
   realm-scoped. Private responses are no-store/noindex with no-referrer. No JS-persisted tokens.
-- Staff ADMIN/SUPER_ADMIN provisioned out of band; no public staff registration/role switch.
+- Staff ADMIN/SUPER_ADMIN are first-owner bootstrapped or privately invited by an authorized
+  Super Admin; no public staff registration/role switch.
   Staff must enroll TOTP and confirm a code before protected staff access. Recovery codes are
   encrypted by the library and one-use. Staff TOTP/recovery secrets are never sent to telemetry.
   Every staff session needs its own server-only MFA proof; enabling MFA in another session
@@ -28,7 +29,8 @@ No external email/provider resources or privileged default accounts have been pr
   are not exposed. Sessions have a fixed 30-minute lifetime, with a 15-minute protected-access idle
   timeout. Current active flag/role/grants are reread on every protected service call.
 - Known permission allowlist; Admin receives only assigned permissions, Super Admin all
-  defined staff permissions. No operational-management mutations are exposed yet. Append-only
+  defined staff permissions. Controlled staff management is now implemented (see
+  [staff management](staff-management.md)); seller/commerce operations are not. Append-only
   DB audit records identity creation, verification, login/session revoke, password reset,
   successful staff second-factor verification and bootstrap, without email/password/token data.
 
@@ -77,9 +79,10 @@ Remove the input file securely according to the device/storage policy once crede
 in the password manager. No password is printed. Bootstrap refuses remote/production DBs,
 public execution and any existing staff realm. An advisory transaction lock makes concurrent
 first-owner creation safe; credentials/audit/identity are committed together. Login still
-requires authenticator enrollment before staff permissions unlock. Further staff provisioning,
-last-owner protection, audited grant administration and break-glass recovery are next-increment
-work, not public backdoors. This script is not a production provisioning procedure.
+requires authenticator enrollment before staff permissions unlock. Further staff invitations,
+last-owner protection, audited authority edits and revocation are available at `/staff/team`
+for authorized Super Admins. Break-glass recovery remains unimplemented; there is no public
+backdoor. This script is not a production provisioning procedure.
 
 ## Current HTTP surface
 
@@ -126,7 +129,9 @@ anti-abuse review if needed and independent security assessment remain productio
 Seller identity is **not** catalog SellerAccount approval and is never auto-attached by
 matching an email to a preview store. The local draft form and saved collection remain
 origin/profile-scoped, not account-authorized or automatically deleted on logout. Cloud
-files, business dashboards, staff CRUD, orders, payments and entitlements remain unimplemented.
+files, seller/commerce dashboards, orders, payments and entitlements remain unimplemented.
+Controlled staff invitation/authority/session management is implemented locally; see
+[staff management](staff-management.md) for workflow, endpoints, locks and release limitations.
 
 Tests use isolated disposable integration databases and temporary local mail folders. Browser
 tests create then delete explicit local-only test identities; audit actor rows remain append-only.

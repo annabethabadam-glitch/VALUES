@@ -3,8 +3,10 @@
 **Implemented:** GET `/api/v1/products`, `/api/v1/categories`, `/api/v1/health`.
 Development identity endpoints under `/api/auth/{buyer|seller|staff}` and protected
 `GET /api/private/{buyer|seller|staff}/me` now exist. The proposed `/api/v1` auth/commerce
-contracts below are future contracts, not aliases. No payment/download/operational-management
-writes are implemented. See [identity routes and setup](identity-development.md).
+contracts below are future contracts, not aliases. Controlled staff administration is now
+implemented under `/api/staff`; see [staff routes and workflow](staff-management.md) for
+its exact request/response contracts. No payment/download/seller-moderation writes exist.
+See [identity routes and setup](identity-development.md).
 Server Actions must call the same services/policies.
 
 Current product query: `q`, `category`, `sort` (curated/newest/price-asc/price-desc), `format`,

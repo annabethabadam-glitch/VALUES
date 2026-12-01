@@ -8,3 +8,5 @@ Without that configuration these tests explicitly skip; a skipped suite is not a
 The sitemap catalog projection additionally verifies concept exclusion and live active-store eligibility.
 
 Isolated identity tests apply all SQL migrations, exercise real verification/reset/session/MFA/role boundaries and controlled local bootstrap.
+
+Controlled staff tests use a separate disposable PostgreSQL database and real Better Auth sessions/MFA, not authorization mocks: concurrent owner removal/double acceptance, stale writes, revocation, expiry/replay/issuer checks, safe projections/HTTP and mail-failure rollback.

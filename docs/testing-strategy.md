@@ -1,15 +1,26 @@
 # Testing strategy
 
-Status: **43 unit, 25 real PostgreSQL integration and 36 desktop/mobile E2E cases passed
-(104 total)** in the latest identity increment. Formatting/lint/typecheck/schema/build and
-audit checks passed. The full optimized-build browser run includes account choices and
-light/dark axe samples, actual buyer verification/login/logout, realm API isolation, staff
-TOTP enrollment/subsequent challenge and all previous marketplace/local-draft regressions.
-Tests use explicitly isolated local integration databases; no integration skips in this run.
-Browser tests create/delete local test identities, retaining append-only opaque audit actors.
-No passwords, mail links or MFA keys are logged or committed. Production mail/security/
+Status: **49 unit, 40 real PostgreSQL integration and 38 desktop/mobile E2E cases passed
+(127 total)** in the latest controlled-staff increment. Formatting/lint/typecheck/schema/
+cold optimized build/docs and audit checks passed. No integration/browser skips in this run.
+
+Staff tests exercise real Better Auth sessions and PostgreSQL, not authorization mocks:
+Super Admin/verified/MFA/recent-MFA boundaries, injected Admin grants, concurrent owner removal,
+revision conflicts, revoke-all/self revoke/reactivation, invitation replay/expiry/issuer loss,
+concurrent acceptance versus cancellation, digest-only tokens, recipient password hashing/
+mandatory MFA, delivery-failure rollback/audit, bounded lists and HTTP CSRF/payload/admission/
+production fail-closed. Browser owner and separate recipient contexts cover the full local
+invitation/MFA workflow, privilege denial, session invalidation, cancellation/audit and
+light/dark axe/viewport samples, alongside all prior identity/marketplace/draft regressions.
+
+Integration suites create/drop isolated local DBs and temporary mail folders. Browser tests
+require an explicitly isolated local development DB with no other eligible Super Admin for
+the last-owner case; test identities/invitations are cleaned up, opaque audit actors retained.
+No passwords, mail links or MFA keys are logged or committed. Automated checks do not replace
+manual keyboard/screen-reader review or a security assessment. Production mail/security/
 financial/cloud-storage suites below remain planned, not claimed covered. See
-[progress](progress-tracker.md) and [identity setup](identity-development.md).
+[progress](progress-tracker.md), [staff workflow](staff-management.md) and
+[identity setup](identity-development.md).
 
 ## Current additional regression coverage
 
@@ -68,8 +79,9 @@ mobile target checks. Automated accessibility tests alone do not prove conforman
 
 ## CI / acceptance evidence
 
-Today: docs checks only. After scaffold: lint/type/unit/build per change, PostgreSQL and
-critical Playwright per PR, broader security/browser/load/recovery on release/schedule.
+Authored CI workflows run docs, lint/type/unit/integration/build and critical Playwright
+checks. Hosted execution and branch protection remain unverified. Broader external security/
+load/recovery acceptance remains planned, not delivered.
 Explicit financial/access/eligibility branch cases matter more than raw coverage percentage.
 Real sandbox or permitted live evidence is necessary to claim integration success.
 

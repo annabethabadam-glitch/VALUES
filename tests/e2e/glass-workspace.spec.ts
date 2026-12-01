@@ -41,9 +41,10 @@ test("hero search and indexable category landing link work", async ({
   await page.locator(".hero-search input").fill("quiet days");
   await page.locator(".hero-search button").click();
   await expect(page.locator(".product-card")).toHaveCount(1);
-  await page.goto("/categories");
-  await page.locator('a[href="/categories/fonts"]').first().click();
-  await expect(page.locator("h1")).toContainText("Fonts");
+  await page.goto("/categories", { waitUntil: "networkidle" });
+  await page.locator('.category-browser a[href="/categories/fonts"]').click();
+  await expect(page).toHaveURL(/\/categories\/fonts$/);
+  await expect(page.locator("h1")).toContainText("Fonts", { timeout: 15000 });
   await expect(page.locator(".product-card")).toHaveCount(1);
 });
 test("files and design previews really persist locally and can be removed", async ({

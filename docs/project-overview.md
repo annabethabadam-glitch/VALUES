@@ -19,7 +19,8 @@ See [discoverability operations](discoverability.md) for SEO/AEO/GEO gates and l
 
 The next identity foundation is implemented locally: independent Better Auth realms,
 verified registration/recovery, staff MFA and server grant checks. Real email delivery,
-production authentication release and staff/seller operational management remain pending.
+production authentication release and seller operational management remain pending.
+Controlled local staff management is now implemented; see the staff increment below.
 See [identity setup](identity-development.md). No privileged defaults are provisioned.
 
 ## Recommended baseline
@@ -95,3 +96,11 @@ marketplace custody or payout eligibility; revise the model if custody is not pe
 | Chargeback after seller/reward withdrawal | Finance: holds, reserves, reversal and recovery rules |
 | Lifetime-download promises conflict with takedown/deletion | Product/legal: explicit version entitlement and retention policy |
 | Roadmap exceeds unknown capacity | Product: estimate after refinement; sprint sequence is not a guaranteed date |
+
+## Controlled staff development increment
+
+Super Admin-only local staff invitations, recipient-owned passwords/MFA, role/grant/status
+changes, immediate session revocation, recent-MFA checks, transactional last-owner protection
+and append-only audit now work. No default privileged accounts are provisioned and no public
+staff signup exists. Production/Vercel auth remains closed pending real email, recovery and
+security review. Seller approval is next, not delivered. See [staff management](staff-management.md).

@@ -47,7 +47,7 @@ export async function admitAuthRequest(
   >`INSERT INTO "AuthThrottle" ("key","count","expiresAt") VALUES (${key},1,NOW()+${seconds}*INTERVAL '1 second') ON CONFLICT ("key") DO UPDATE SET "count"=CASE WHEN "AuthThrottle"."expiresAt"<=NOW() THEN 1 ELSE "AuthThrottle"."count"+1 END,"expiresAt"=CASE WHEN "AuthThrottle"."expiresAt"<=NOW() THEN NOW()+${seconds}*INTERVAL '1 second' ELSE "AuthThrottle"."expiresAt" END RETURNING "count"`;
   if (rows[0].count > max) throw new IdentityError("RATE_LIMITED", 429);
 }
-async function boundedJson(request: Request) {
+export async function boundedJson(request: Request) {
   if (
     !request.headers
       .get("content-type")

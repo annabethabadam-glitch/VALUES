@@ -125,3 +125,15 @@ WCAG 2.2 AA target: landmarks/skip link, full keyboard operation, focus visibili
 accessible authentication, reduced motion, mobile targets and long/localized strings.
 Review search/product/store/checkout/library/editor/moderation wireframes with actual
 buyers/creators before implementing. This is a design specification, not installed UI.
+
+## Staff access workspace
+
+The implemented `/staff/team` UI is a protected, task-oriented Super Admin workspace, not
+a simulated commerce dashboard. Directory and access editor, invitation form/history and
+latest audit use the device-following glass tokens. Mutations use an accessible Radix
+confirmation dialog and reason; recent MFA can be verified inline. Errors distinguish
+last-owner/revision/recent-MFA issues without exposing adapter details. Self revocation
+prompts a new login. Invitations expose no tokens in the management UI; recipient acceptance
+is a separate private noindex page. Local-only email and incomplete seller/commerce functions
+are stated plainly. Desktop/mobile light/dark axe samples do not replace manual accessibility
+review. See [workflow](staff-management.md).

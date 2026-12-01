@@ -5,7 +5,11 @@ read-only public catalog: validated bounded queries, safe DTOs, publication/sell
 production concept exclusion and headers are coded/tested. Separate development identity,
 verification/recovery, DB session revocation, staff MFA/current-grant gates, bounded input,
 exact Origin checks, database-backed atomic admission limits and append-only identity audit
-are now implemented/tested. Cloud delivery, finance and operational management remain absent.
+are now implemented/tested. Controlled Super Admin invitation/authority/revocation with
+recent MFA, in-transaction current authority, optimistic revisions, last-eligible-owner
+protection and atomic append-only audit is also implemented. Staff/security delegation to
+Admins is rejected. Cloud delivery, finance and seller moderation remain absent.
+See [staff security and delivery limits](staff-management.md).
 Production auth fails closed pending an approved real email adapter; this is not a completed
 security review. See [identity development](identity-development.md) for controls and limits.
 
