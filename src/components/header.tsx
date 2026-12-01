@@ -61,11 +61,12 @@ export function Header() {
               <SavedCount />
             </Link>
             <Link
-              href="/buyer/login"
+              href="/login"
               className="icon-link account-link"
-              aria-label="Buyer account"
+              aria-label="Log in or sign up"
             >
               <UserRound size={21} strokeWidth={1.5} />
+              <span className="account-link-text">Log in</span>
             </Link>
             <Dialog.Root>
               <Dialog.Trigger asChild>
@@ -99,6 +100,8 @@ export function Header() {
                     ["/saved", "Saved collection"],
                     ["/seller/products/new", "Upload a design"],
                     ["/sell", "Sell on VALUES"],
+                    ["/login", "Log in"],
+                    ["/signup", "Sign up"],
                   ].map(([href, title]) => (
                     <Dialog.Close asChild key={href}>
                       <Link href={href}>

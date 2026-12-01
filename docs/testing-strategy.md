@@ -6,6 +6,15 @@ Full financial/auth/storage suites below remain planned, not claimed covered.
 Integration tests explicitly skip without a suitable local DB; recorded run had no skips.
 See [progress](progress-tracker.md) for scope and environment limitations.
 
+## Account-entry follow-up
+
+Four new desktop/mobile cases verify buyer/seller links in login and sign-up, selected
+state after reload, keeping account type when switching modes, no credential inputs,
+private noindex metadata, viewport fit and light/dark axe samples. These four plus the
+16 catalog regression cases passed on the account-entry production build. The full
+32-case E2E suite is authored; the 12 glass-workspace cases were last verified in the
+preceding increment. Unit/integration suite remains 53 passing cases for this update.
+
 ## Current additional regression coverage
 
 Unit: explicit production indexing gates and blocked origins, safe canonical paths,

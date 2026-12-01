@@ -5,6 +5,22 @@ Baseline `21ead39a1c3d453f5180188857b610b591bee64a`.
 The owner authorized incremental frontend/backend implementation after the planning review.
 That does not select any unresolved commercial/provider policy.
 
+## Latest account-entry update
+
+Owner requested buyer/seller choices on both login and sign-up. `/login` and `/signup`
+now offer “I’m a buyer” / “I’m a seller” navigation. Separate `/buyer/login`,
+`/buyer/signup`, `/seller/login`, `/seller/signup` preserve the selected type when
+switching modes, highlight the current choice and explain that authentication is not open.
+Header account entry and mobile login/sign-up links reach these pages. No session,
+registration, role grant or credential collection is implied by choosing a type.
+All account-entry routes use private noindex metadata and existing glass/device themes.
+
+Validation for this update: 53 Vitest cases passed (39 unit + 14 real PostgreSQL integration),
+20 Playwright cases passed (4 new account-entry cases + 16 catalog regression cases),
+including desktop/mobile and light/dark account axe samples. Cold production build,
+ESLint, TypeScript, formatting and docs checks passed. The preceding glass-specific browser
+suite evidence below is from that increment, not a newly rerun full 32-case browser suite.
+
 ## Implemented first increment
 
 | Area | Evidence / status |

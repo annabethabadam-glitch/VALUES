@@ -17,6 +17,9 @@
 **Not implemented:** buyer/seller/staff authentication, live seller onboarding/moderation,
 private cloud uploads/downloads, cart/checkout/payments, ledger/payouts/referrals and messaging.
 The account and selling pages explain this instead of collecting unhandled credentials.
+Both `/login` and `/signup` include “I’m a buyer” and “I’m a seller” choices, linking to
+separate buyer/seller entry routes. Selection remains consistent when switching modes;
+this is navigation only, not working authentication or a role/permission switch.
 
 Preview listings are fictional concepts with original artwork and illustrative USD prices;
 not real inventory, sellers, files or sales. Production excludes concept rows. There is

@@ -50,3 +50,9 @@ not permission to omit at launch. Refine stories before coding; full criteria in
 Future discovery: FX/multi-currency, native apps, subscriptions, made-to-order, advanced
 search, team licensing and additional markets/providers. Physical commerce and Shopify/
 Etsy integrations are outside this specification. No future capability is silently promised.
+
+## Account entry refinement
+
+Buyer/seller choice UI is implemented on login and sign-up with separate routes and
+mode-preserving selection. V-010/V-011/V-012 remain incomplete: this is navigation, not
+credentials, registration, sessions, identity verification or realm authorization.
