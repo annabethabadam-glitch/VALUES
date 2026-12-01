@@ -1,6 +1,15 @@
 # API documentation — proposed contracts
 
-**No endpoints are implemented.** Server Actions must call the same services/policies.
+**Implemented:** GET `/api/v1/products`, `/api/v1/categories`, `/api/v1/health`.
+All write/auth/payment/download endpoints in the proposed table remain unimplemented.
+Server Actions must call the same services/policies.
+
+Current product query: `q`, `category`, `sort` (curated/newest/price-asc/price-desc), `format`,
+`maxPrice` (integer minor units), `page` (1–100), `limit` (1–24), and optional comma-separated
+UUID `ids` (up to 24). Returns `{data,page:{number,total,pages},preview}`. Categories return
+`{data}`. Liveness returns `{status,service,commerce:"disabled"}`, not DB readiness.
+Current lists use bounded offset pages, not the future cursor contract. Invalid query
+returns 400; unavailable database returns 503 without fallback inventory or private errors.
 
 ## Conventions
 

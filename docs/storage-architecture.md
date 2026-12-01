@@ -1,6 +1,9 @@
 # Hybrid storage architecture
 
 Status: proposed; AWS S3 baseline pending D05. Devices/browser copies are never authoritative.
+First increment only serves public original SVG previews and stores public saved IDs as
+small browser preferences. No cloud master, upload, signed download, IndexedDB or service
+worker is implemented. Never mistake public concept art for private product delivery.
 
 | Data | Location/access | Retention/cache |
 | --- | --- | --- |

@@ -44,7 +44,7 @@ def validate(root: Path) -> list[str]:
                 errors.append(f"Missing decision D{number:02}")
     for directory in SCOPE_DIRS:
         path = root / directory / "README.md"
-        if not path.is_file() or "not implemented" not in path.read_text().lower():
+        if not path.is_file() or "status:" not in path.read_text().lower():
             errors.append(f"Missing honest scope marker: {directory}/README.md")
     files = [root / "README.md", *sorted((root / "docs").glob("*.md"))]
     for path in files:

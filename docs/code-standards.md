@@ -1,6 +1,7 @@
 # Coding standards and development workflow
 
-Status: planning rules now; application toolchain is added only after review approval.
+Status: application toolchain installed for authorized first increment. Current code and
+checks supersede initial future-tense folder notes below. See [progress](progress-tracker.md).
 
 ## Established directory structure
 
@@ -19,7 +20,7 @@ tests/e2e/               future Playwright journeys
 docs/                    planning, decisions, progress and evidence
 ```
 
-Only scope READMEs are present in application directories. Within real modules add
+Catalog/UI/platform/test code is present alongside status READMEs. Within modules add
 `domain/`, `application/`, `infrastructure/`, `contracts/`, `tests/` as needed, not unused shells.
 
 ## Engineering rules
@@ -44,11 +45,11 @@ vertical slice → checks → update contracts/schema/security/tracker → revie
 Commit cohesive changes to the current assigned branch; do not switch/create another branch
 in this Arena session. PR from current branch when requested; no automatic production release.
 
-Proposed toolchain: supported Node LTS pinned after compatibility check; npm committed lockfile,
-Prettier, ESLint, TypeScript, Vitest and Playwright. These application commands are not installed
-or claimed runnable yet. Commit prefixes: docs/feat/fix/test/chore with story ID when useful.
+Installed toolchain: supported Node 22, npm 11 with committed lockfile, Prettier, ESLint,
+TypeScript, Vitest, Playwright and axe. Typecheck regenerates Next route types before tsc. Commit prefixes: docs/feat/fix/test/chore with story ID when useful.
 
-Current CI: Python documentation validation only, read-only permissions. After scaffold:
-locked `npm ci`, lint/typecheck/unit, real PostgreSQL integration, Playwright/build and
-security/accessibility/performance gates. Pin external action revisions when adding actions;
+Current CI definitions: docs validation and locked install/format/lint/typecheck/schema,
+real PostgreSQL integration, audit, migration, preview seed, build and desktop/mobile
+Playwright with accessibility sampling. Hosted runs and required checks are unverified;
+regional performance, full security and recovery gates are still pending. Pin external action revisions;
 no write permission without need. Hosted CI execution is separate evidence from a local pass.

@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+}
+enum SellerStatus {
+  PENDING
+  UNDER_REVIEW
+  APPROVED
+  ACTIVE
+  REJECTED
+  SUSPENDED
+  DEACTIVATED
+}
+enum ProductStatus {
+  DRAFT
+  SUBMITTED
+  UNDER_REVIEW
+  APPROVED
+  PUBLISHED
+  REJECTED
+  SUSPENDED
+  ARCHIVED
+}
+model SellerAccount {
+  id        String       @id @default(uuid()) @db.Uuid
+  email     String       @unique
+  status    SellerStatus @default(PENDING)
+  createdAt DateTime     @default(now())
+  store     Store?
+}
+model Store {
+  id          String        @id @default(uuid()) @db.Uuid
+  sellerId    String        @unique @db.Uuid
+  seller      SellerAccount @relation(fields: [sellerId], references: [id], onDelete: Restrict)
+  slug        String        @unique
+  name        String
+  description String
+  active      Boolean       @default(false)
+  products    Product[]
+  createdAt   DateTime      @default(now())
+}
+model Category {
+  id          String    @id @default(uuid()) @db.Uuid
+  slug        String    @unique
+  name        String
+  description String
+  icon        String    @default("shapes")
+  position    Int       @default(0)
+  active      Boolean   @default(true)
+  products    Product[]
+}
+model Product {
+  id            String        @id @default(uuid()) @db.Uuid
+  slug          String        @unique
+  title         String
+  description   String
+  categoryId    String        @db.Uuid
+  category      Category      @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  storeId       String        @db.Uuid
+  store         Store         @relation(fields: [storeId], references: [id], onDelete: Restrict)
+  priceMinor    BigInt
+  currency      String        @db.VarChar(3)
+  previewPath   String
+  formats       String[]
+  compatibility String[]
+  license       String
+  includedFiles Int           @default(1)
+  status        ProductStatus @default(DRAFT)
+  approvedAt    DateTime?
+  publishedAt   DateTime?
+  featured      Boolean       @default(false)
+  isPreview     Boolean       @default(false)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  @@index([status, isPreview, createdAt, id])
+  @@index([categoryId, status, priceMinor])
+  @@index([storeId, status])
+}

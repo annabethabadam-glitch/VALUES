@@ -1,4 +1,9 @@
-# UI/UX design system — proposed
+# UI/UX design system
+
+Implementation update: the first responsive public UI, original concept art, tokens, cards,
+button and mobile dialog are coded. Original italic display accents supplement Manrope
+headings and Inter body. Typography/accessibility review is ongoing, not WCAG certification.
+The component contracts below remain the broader target.
 
 ## Direction
 

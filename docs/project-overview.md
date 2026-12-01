@@ -1,6 +1,8 @@
 # VALUES — project overview and review packet
 
-Status: **Proposed; awaiting owner approval.** Prepared 2026-12-01.
+Status: **Incremental implementation authorized; business/provider decisions pending.** Updated 2026-12-01.
+
+A first full-stack catalog increment is implemented. See [current evidence and limitations](progress-tracker.md) and the repository README. The original planning baseline below remains the proposed target, not a claim that all services are complete.
 
 VALUES is an independent multi-vendor marketplace for digital products, creative assets
 and downloadable resources. Shopify and Etsy are UX references, not integrations.
@@ -8,9 +10,9 @@ Tagline: **Discover. Create. Exchange.**
 
 ## Current delivery
 
-This is a planning foundation, not a working application or commercial launch. The
-repository initially contained only a README. No application dependencies, accounts,
-databases, buckets, monitoring projects or deployments have been provisioned.
+The initial repository contained only a README. This change advances it to a working
+read-only catalog and original public frontend. Commercial, authentication, file and
+financial workflows remain pending. The detailed evidence is in the progress tracker.
 
 ## Recommended baseline
 

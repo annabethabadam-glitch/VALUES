@@ -1,5 +1,6 @@
 # Integration tests
 
-Status: **Not implemented.** Scope marker only; application work awaits review approval.
-
-Future real PostgreSQL transaction/constraint/race tests and provider/storage adapter contract tests. Mocks alone do not establish real integration success.
+Status: Real PostgreSQL catalog/constraint/publication/visibility/HTTP tests implemented.
+Creates and drops a uniquely named local disposable database; never mutates the preview
+catalog. Requires a loopback TEST_DATABASE_URL or DATABASE_URL and APP_ENV not production.
+Without that configuration these tests explicitly skip; a skipped suite is not a pass.

@@ -1,5 +1,5 @@
 # Application routes
 
-Status: **Not implemented.** Scope marker only; application work awaits review approval.
-
-Future Next.js App Router layouts, pages, Route Handlers and Server Action entry points. Delegate business rules and authorization to services.
+Status: Implemented for the first catalog increment. Server-rendered home, search/filter,
+category, product/store, original journal and transparent account/selling status pages.
+Read-only catalog/category APIs and liveness endpoint. No auth or commerce write endpoints.

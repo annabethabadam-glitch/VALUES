@@ -1,5 +1,5 @@
 # Platform adapters
 
-Status: **Not implemented.** Scope marker only; application work awaits review approval.
-
-Future database, realm auth, payment, private storage, queues, Redis, email and redacted telemetry adapters. Secrets remain server-only.
+Status: Prisma PostgreSQL adapter and catalog error envelope implemented. Sentry SDK hooks
+and strict event allowlist coded, disabled without DSNs; ingestion/alerts remain untested.
+Auth, cloud files, payments, email, rate limiting and queue adapters are not implemented.

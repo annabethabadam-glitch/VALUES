@@ -1,0 +1,129 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  Search,
+  Heart,
+  UserRound,
+  ArrowUpRight,
+  Menu,
+  X,
+  ChevronDown,
+} from "lucide-react";
+import { Dialog } from "radix-ui";
+import { SavedCount } from "./saved";
+import { useHydrated } from "./use-hydrated";
+export function Header() {
+  const path = usePathname();
+  const hydrated = useHydrated();
+  return (
+    <>
+      <div className="announcement">
+        <span>A little inspiration. A world of possibility.</span>
+        <Link href="/sell">
+          Meet your next chapter <ArrowUpRight size={12} />
+        </Link>
+      </div>
+      <header className="site-header">
+        <div className="header-main container">
+          <Link className="wordmark" href="/" aria-label="VALUES home">
+            VALUES<span className="wordmark-star">✳</span>
+          </Link>
+          <form action="/marketplace" className="header-search" role="search">
+            <Search size={18} strokeWidth={1.5} />
+            <input
+              name="q"
+              aria-label="Search digital products"
+              placeholder="Search for your next great idea"
+              maxLength={100}
+            />
+            <kbd>↵</kbd>
+          </form>
+          <div className="header-actions">
+            <Link className="seller-link" href="/sell">
+              Sell on VALUES <ArrowUpRight size={14} />
+            </Link>
+            <span className="action-divider" />
+            <Link
+              href="/saved"
+              className="icon-link"
+              aria-label="Saved collection"
+            >
+              <Heart size={21} strokeWidth={1.5} />
+              <SavedCount />
+            </Link>
+            <Link
+              href="/buyer/login"
+              className="icon-link account-link"
+              aria-label="Buyer account"
+            >
+              <UserRound size={21} strokeWidth={1.5} />
+            </Link>
+            <Dialog.Root>
+              <Dialog.Trigger asChild>
+                <button
+                  disabled={!hydrated}
+                  className="icon-link mobile-menu-button"
+                  aria-label="Open navigation"
+                >
+                  <Menu size={23} />
+                </button>
+              </Dialog.Trigger>
+              <Dialog.Portal>
+                <Dialog.Overlay className="dialog-overlay" />
+                <Dialog.Content className="mobile-menu">
+                  <div className="mobile-menu-heading">
+                    <Dialog.Title className="wordmark">VALUES</Dialog.Title>
+                    <Dialog.Close
+                      aria-label="Close navigation"
+                      className="icon-link"
+                    >
+                      <X />
+                    </Dialog.Close>
+                  </div>
+                  <Dialog.Description>
+                    Discover something worth creating.
+                  </Dialog.Description>
+                  {[
+                    ["/marketplace", "Explore marketplace"],
+                    ["/categories", "All categories"],
+                    ["/journal", "The creative journal"],
+                    ["/saved", "Saved collection"],
+                    ["/sell", "Sell on VALUES"],
+                  ].map(([href, title]) => (
+                    <Dialog.Close asChild key={href}>
+                      <Link href={href}>
+                        {title}
+                        <ArrowUpRight size={18} />
+                      </Link>
+                    </Dialog.Close>
+                  ))}
+                </Dialog.Content>
+              </Dialog.Portal>
+            </Dialog.Root>
+          </div>
+        </div>
+        <nav className="category-nav container" aria-label="Main navigation">
+          <Link
+            href="/categories"
+            className={path === "/categories" ? "active" : ""}
+          >
+            <Menu size={15} /> All categories <ChevronDown size={12} />
+          </Link>
+          <div className="nav-divider" />
+          <Link href="/marketplace?category=templates">Templates</Link>
+          <Link href="/marketplace?category=graphics">Graphics & design</Link>
+          <Link href="/marketplace?category=fonts">Fonts</Link>
+          <Link href="/marketplace?category=ui-kits">UI kits & web</Link>
+          <Link href="/marketplace?category=planners">
+            Planners & printables
+          </Link>
+          <Link href="/marketplace?category=mockups">Mockups</Link>
+          <Link className="journal-nav" href="/journal">
+            The journal <ArrowUpRight size={13} />
+          </Link>
+        </nav>
+      </header>
+    </>
+  );
+}

@@ -1,5 +1,6 @@
 # Database migrations
 
-Status: **Not implemented.** Scope marker only; application work awaits review approval.
-
-Future reviewed Prisma and SQL migrations, including financial constraints/triggers. Logical design is in docs/database-schema.md. No executable schema has been produced.
+Status: First catalog migration implemented with UUID/FK/unique/index/price/publication
+constraints. Applied and exercised on real isolated local PostgreSQL. Logical future scope
+remains in docs/database-schema.md. Production Prisma migrate deployment is not verified;
+the sandbox uses the documented local-only migration helper because its binary host is blocked.

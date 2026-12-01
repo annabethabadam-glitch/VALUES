@@ -6,7 +6,9 @@ Product owner approves scope; engineering estimates; name finance/legal/operatio
 
 ## Review gates
 
-G0 owner planning approval (**current stopping point; no application code before approval**).
+G0 owner planning approval: the owner authorized incremental frontend/backend work.
+The first discovery/catalog slice is implemented; this is not approval of unresolved
+commercial choices or acceptance of all Sprint 0 work.
 G1 Sprint 0 decisions/spikes/CI/environment evidence. G2 internal identity/catalog alpha.
 G3 restricted sandbox verified commerce. G4 all commercial/legal/operational acceptance.
 

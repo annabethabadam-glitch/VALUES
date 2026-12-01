@@ -1,6 +1,11 @@
 # Sentry configuration plan
 
-Status: **not configured or tested**. Integrate from the first application scaffold.
+Status: SDK 11.21.0 installed with browser/server/edge hooks and error boundaries.
+Disabled unless DSNs are supplied; no project/DSN ingestion, source-map or alert delivery
+has been tested. SDK 11 build wrapper is imported from `@sentry/nextjs/config`.
+The current event allowlist drops request/user/context/breadcrumb/log/tag containers and
+exception details including stack context/locals. This intentionally sacrifices diagnostic
+detail until a dedicated privacy review; source-map symbolication is not claimed.
 
 Use official `@sentry/nextjs` SDK and supported framework instrumentation/error boundaries;
 validate compatibility when installing. Cover browser, server, edge if used, and external
@@ -21,7 +26,8 @@ Capture browser/backend/API/DB faults; upload/scan/download, payment/reconciliat
 referral/reversal/job failures. Expected validation/denial uses aggregate codes/logs, not
 excessive exception noise. Correlate redacted request/job IDs and release/environment.
 
-`sendDefaultPii: false`; allowlist data and scrub beforeSend, transaction and breadcrumb
+SDK 11 no longer accepts the older `sendDefaultPii` flag; enforce a strict event allowlist.
+The future tracing policy must also scrub transaction and breadcrumb
 hooks plus worker/log adapters. Remove cookies/auth/CSRF headers, passwords/reset tokens,
 payment details, unnecessary email/address/IP, request bodies, webhook payloads, signed URLs,
 query strings, original private filenames and file bytes. Disable Session Replay initially.

@@ -28,3 +28,4 @@ __pycache__/
 /private-files/
 /backups/
 /exports/
+.local/

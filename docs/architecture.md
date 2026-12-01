@@ -1,6 +1,8 @@
 # System architecture document
 
-Status: proposed for review; no runtime modules implemented. Decisions: [overview](project-overview.md).
+Status: first catalog increment implemented; remaining architecture is the target design. Decisions: [overview](project-overview.md).
+
+Implemented: Next.js/React/TypeScript/Tailwind/Radix UI, Prisma 7 PostgreSQL adapter, catalog services and read-only APIs, public pages and local saved preferences. Sentry hooks coded but external delivery unverified. Auth/finance/storage/jobs remain unimplemented. See [progress](progress-tracker.md).
 
 ## Stack and tradeoffs
 

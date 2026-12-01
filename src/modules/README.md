@@ -1,5 +1,5 @@
 # Domain modules
 
-Status: **Not implemented.** Scope marker only; application work awaits review approval.
-
-Future identity, authorization, accounts, stores, catalog, files, discovery, cart, orders, payments, finance, referrals, reviews, engagement, content and administration. Module ownership is defined in docs/architecture.md.
+Status: Catalog contracts/services and original static editorial content implemented.
+Public projections enforce publication, approval, active store/seller/category and preview
+isolation. Other domains are not implemented; see docs/progress-tracker.md for scope.

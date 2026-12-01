@@ -1,7 +1,10 @@
 # Testing strategy
 
-Status: application suites unimplemented. Current executable validation checks planning
-documents only; a docs pass does not prove application or integration correctness.
+Status: 23 unit, 13 real PostgreSQL/API integration and 16 desktop/mobile E2E cases
+passed for the first increment. Formatting/lint/typecheck/build and audit also passed.
+Full financial/auth/storage suites below remain planned, not claimed covered.
+Integration tests explicitly skip without a suitable local DB; recorded run had no skips.
+See [progress](progress-tracker.md) for scope and environment limitations.
 
 ## Layers
 

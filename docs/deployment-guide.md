@@ -1,7 +1,9 @@
 # Deployment guide
 
-Status: planned. Vercel connector is enabled; no project has been inspected, created,
-linked or deployed. No secrets read/requested. A docs-only repository is not a Next.js app.
+Status: a local production build and live Arena preview now work. Vercel connector is
+enabled; no project has been inspected, created, linked or deployed. No external service
+secrets were read/requested. Local database credentials are generated into ignored files.
+The deployment sequence below remains pending for external infrastructure.
 
 ## Environments
 
@@ -49,8 +51,9 @@ Browser calls relative /api paths, never localhost for a separate service. Verif
 cookies and CSRF with actual preview URL; do not weaken production policy to fix previews.
 No speculative vercel.json or placeholder app is added in the planning phase.
 
-Current CI validates docs only. Later require locked install, lint/type/unit/integration/e2e,
-production build, security scan and migration rehearsal. Branch protection/required checks
+Current CI definitions cover docs, locked install, format/lint/type/unit/integration/e2e,
+automated accessibility sampling, production build, audit and the first migration. Hosted
+execution, broader security review and full migration/recovery rehearsal remain pending. Branch protection/required checks
 need owner/admin configuration; YAML does not prove those are enabled. No automatic
 production release from this planning branch.
 
@@ -65,3 +68,20 @@ Reconcile provider/ledger/entitlements before resuming payouts.
 Record release SHA, schema/worker/provider versions, tests, operator approval, acknowledged
 alerts and measured restore RPO/RTO. Domain/TLS, policy/company pages, email verification,
 limited permitted live transaction and backup proof remain launch gates.
+
+
+## Local restricted-network execution (2026-12-01)
+
+This sandbox cannot reach binaries.prisma.sh. Prisma client generation and schema validation
+were run through its WASM paths with the schema-engine override set only for those commands.
+The external migration binary was not tested or replaced by a successful no-op: reviewed
+SQL was actually applied to real PostgreSQL via `scripts/migrate-local.mjs`, and constraints
+were exercised in an independent disposable test DB. The helper refuses remote/production
+databases and tracks local-only migration history. Do not apply Prisma migration deploy
+to that same database without deliberately reconciling history; prefer a fresh managed DB.
+
+The optimized web build runs at port 3000, bound to 0.0.0.0, with PostgreSQL at loopback
+5433. `.env` and `.local/` are ignored; local preview data may disappear on sandbox reset.
+No Vercel deployment or cloud database has been provisioned. The CI workflow defines
+isolated PostgreSQL, locked install, quality checks, migrations, explicit preview seed and
+Playwright-managed web server; hosted execution remains unverified.

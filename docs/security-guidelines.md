@@ -1,6 +1,9 @@
 # Security guidelines and threat model
 
-Status: required controls, **not an implemented security assessment**.
+Status: required controls, **not a completed security assessment**. First increment is
+read-only public catalog: validated bounded queries, safe DTOs, publication/seller visibility,
+production concept exclusion and headers are coded/tested. No authentication, protected
+write operation, cloud delivery or finance flow exists yet; controls below are not all implemented.
 
 Trust boundaries: browser/application, buyer/seller/staff realms, seller A/B, provider webhook,
 quarantine/master, application/external worker. Main threats: credential abuse, IDOR/BOLA,

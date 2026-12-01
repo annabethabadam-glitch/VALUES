@@ -1,5 +1,5 @@
 # Unit tests
 
-Status: **Not implemented.** Scope marker only; application work awaits review approval.
-
-Future pure money, eligibility, state machine, validation and authorization tests.
+Status: Catalog query validation, production preview isolation, currency display and event
+redaction tests implemented. No authentication, payment or financial ledger tests yet;
+those services are not implemented. Run npm run test:unit.

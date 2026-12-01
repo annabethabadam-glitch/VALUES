@@ -1,39 +1,84 @@
 # VALUES
 
-**Discover. Create. Exchange.**
+**Discover. Create. Exchange.** A digital-first multi-vendor marketplace in development.
 
-An independent multi-vendor marketplace for digital products, creative assets and
-downloadable resources. Shopify-inspired commerce management, Etsy-inspired discovery,
-original VALUES identity.
+## Current increment: a working full-stack catalog, not a commercial launch
 
-## Current stage: architecture review, not an application
+- Responsive original marketplace, categories, server search/filter/sort/pagination.
+- PostgreSQL/Prisma catalog, safe public DTOs, publication and active-seller visibility rules.
+- Product details and public storefronts; original educational journal.
+- Browser-local inspiration collection, not an authenticated wishlist.
+- Sentry SDK/error hooks with conservative event scrubbing; disabled without configured DSNs.
+- Unit, real PostgreSQL integration and desktop/mobile browser tests.
 
-This repository contains the initial planning pack and development folder structure.
-There is no runnable marketplace, configured payment/storage/auth provider, Sentry
-integration or Vercel deployment yet. Application implementation awaits owner approval.
+**Not implemented:** buyer/seller/staff authentication, live seller onboarding/moderation,
+private cloud uploads/downloads, cart/checkout/payments, ledger/payouts/referrals and messaging.
+The account and selling pages explain this instead of collecting unhandled credentials.
 
-**Start with [the review packet](docs/project-overview.md).**
+Preview listings are fictional concepts with original artwork and illustrative USD prices;
+not real inventory, sellers, files or sales. Production excludes concept rows. There is
+no fallback sample repository when PostgreSQL is unavailable. All pages remain noindex.
 
-- [System architecture](docs/architecture.md)
-- [Product requirements and launch gates](docs/product-requirements.md)
-- [Logical database schema](docs/database-schema.md)
-- [UI/UX design direction](docs/ui-rules.md)
-- [Sprint roadmap](docs/build-plan.md)
-- [Sprint 0 backlog](docs/sprint-backlog.md)
-- [Current progress](docs/progress-tracker.md)
+## Run locally
 
-The review packet indexes all sixteen required project documents plus reference research.
-Commercial choices still needing approval include legal entity/launch markets, gateway,
-currency, referral terms, cloud storage and seller payout structure.
-
-## Validate the planning pack
-
-Python 3.10+; no third-party dependencies:
+Node 22.14+ (22.x), npm 11.14.1, Python 3.10+ for docs checks. Use the committed lockfile.
 
 ```sh
-python3 scripts/check_docs.py
-git diff --check
+npm ci
+npm run db:local
 ```
 
-The documentation workflow runs the same check. This is not application, payment or
-security test coverage. No npm build/test commands exist before approved scaffolding.
+Keep the local database terminal running. On a fresh checkout this creates ignored local
+credentials and `.env`, and binds PostgreSQL to loopback port 5433. Data stays in ignored
+`.local/`; it is not production infrastructure and is not guaranteed across sandbox resets.
+If `.env` already exists it is not overwritten; configure it deliberately or use an external DB.
+
+In another terminal:
+
+```sh
+npm run db:migrate:local
+npm run db:seed:preview
+npm run dev
+```
+
+Open the live preview or http://localhost:3000. For an existing external development DB,
+copy `.env.example`, configure DATABASE_URL, keep CATALOG_MODE=live for real inventory,
+and apply reviewed migrations with `npm run db:migrate`. Preview seeding refuses remote
+or production databases. Do not run local migration helper against a Prisma-managed DB;
+use a fresh local cluster or reconcile migration history explicitly.
+
+## Quality checks
+
+```sh
+npm run format:check
+npm run lint
+npm run typecheck
+npm run db:validate
+npm test
+npm run build
+npm audit --audit-level=high
+python3 scripts/check_docs.py
+```
+
+With a running explicitly seeded preview and installed Chromium:
+
+```sh
+npx playwright install chromium
+npm run test:e2e
+```
+
+Integration tests create/drop a separate disposable local database. They explicitly skip
+without a loopback TEST_DATABASE_URL or DATABASE_URL; a skipped suite is not evidence of
+DB correctness. See [deployment notes](docs/deployment-guide.md) for restricted-network
+Prisma limitations and [test evidence](docs/progress-tracker.md) for actual runs.
+
+## Project documentation
+
+[Overview/decisions](docs/project-overview.md) · [Architecture](docs/architecture.md) ·
+[Requirements](docs/product-requirements.md) · [Schema](docs/database-schema.md) ·
+[API](docs/api-documentation.md) · [Design](docs/ui-rules.md) · [Roadmap](docs/build-plan.md) ·
+[Progress](docs/progress-tracker.md)
+
+Legal entity/launch markets, gateway/currency, reward economics, cloud storage and payout
+policy are still owner decisions. No Vercel production resources or external paid services
+have been provisioned. A successful local build is not proof of a production deployment.

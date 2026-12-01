@@ -1,6 +1,9 @@
 # Logical database schema
 
-Status: proposed relational design, **not executable migrations**. PostgreSQL + Prisma.
+Status: target relational design. The first catalog subset now has an executable Prisma
+schema and SQL migration in the repository; the remaining model below is proposed, not
+implemented. Current subset: SellerAccount, Store, Category, Product. No authentication
+credentials or finance tables exist yet. See [progress](progress-tracker.md). PostgreSQL + Prisma.
 UUID primary keys unless composite keys stated; mutable rows have UTC `created_at`,
 `updated_at`, and revision where optimistic concurrency applies. Append-only records
 have creation time only. Money: bigint minor units and ISO currency, serialized as strings
@@ -145,3 +148,15 @@ Approve relationships/policies → Prisma models plus SQL checks/triggers → di
 PostgreSQL migration → FK/constraint/rollback/race tests → staged expand/contract rollout.
 No production `db push`. Retain minimized immutable accounting/license evidence; anonymize
 permitted PII under approved retention/erasure rules. No actual schema/migration exists yet.
+
+
+## First implemented subset and deliberate limits
+
+`prisma/schema.prisma` and `202612010001_catalog/migration.sql` implement only catalog
+read foundations. SellerAccount is an unauthenticated ownership/lifecycle record, not an
+implemented seller login. Product currently combines catalog metadata/approval timestamps;
+there is no mutation endpoint and no claim of complete immutable moderation revisions.
+Categories are flat discovery families in the isolated concept seed, not the full managed
+22-category hierarchy. Expand to approved revision/license/version models before writing
+real seller products or granting delivery entitlements. Bigint nonnegative prices, currency
+shape, file count and publication timestamps are enforced in SQL as well as DTO rules.

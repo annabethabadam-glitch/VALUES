@@ -1,6 +1,9 @@
 # Product backlog
 
-Proposed, unestimated, unimplemented. P0 foundation/integrity; P1 required commercial scope,
+Backlog baseline; first increment partially addresses V-002/V-050/V-051/V-052/V-092.
+These stories are not all accepted: local saves are not an account wishlist, static guides
+are not a CMS, and catalog reads are not a complete moderated marketplace. See progress.
+P0 foundation/integrity; P1 required commercial scope,
 not permission to omit at launch. Refine stories before coding; full criteria in the PRD.
 
 | Story | Priority / sprint | User story | Acceptance / dependency |

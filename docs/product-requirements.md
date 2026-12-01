@@ -1,7 +1,8 @@
 # Product requirements document
 
-Status: proposed; all application functionality remains unimplemented. Full commercial
-scope is preserved; phased delivery does not waive launch requirements.
+Status: requirements baseline; discovery/catalog foundation partially implemented. Full commercial
+scope is preserved; phased delivery does not waive launch requirements. Current evidence
+is in [progress](progress-tracker.md); PR01–PR18 are not all accepted or complete.
 
 ## Personas
 
